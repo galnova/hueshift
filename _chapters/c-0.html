@@ -29,14 +29,14 @@
       <div class="collapse navbar-collapse justify-content-end" id="hsNav">
         <ul class="navbar-nav gap-md-3 mt-3 mt-md-0 align-items-md-center">
           <li class="nav-item"><a class="nav-link" href="https://greyvoth.com/">Greyvoth</a></li>
-          <li class="nav-item"><a class="nav-link" aria-current="page" href="../index.html">Hue Shift</a></li>
+          <li class="nav-item"><a class="nav-link" href="../index.html">Hue Shift</a></li>
           <li class="nav-item dropdown">
             <a class="nav-link dropdown-toggle active" href="#" id="chaptersDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
               Chapters
             </a>
             <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end" aria-labelledby="chaptersDropdown">
               <li><a class="dropdown-item" href="../_chapters/all-chapters.html">All Chapters</a></li>
-              <li><a class="dropdown-item active" href="../_chapters/c-1.html">Chapter One</a></li>
+              <li><a class="dropdown-item" href="../_chapters/c-1.html">Chapter One</a></li>
               <li><a class="dropdown-item" href="../_chapters/c-2.html">Chapter Two</a></li>
             </ul>
           </li>
@@ -46,7 +46,7 @@
             </a>
             <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end" aria-labelledby="extrasDropdown">
               <li><a class="dropdown-item" href="../extras.html">More Content</a></li>
-              <li><a class="dropdown-item" href="../mechs.html">Mech Highlight</a></li>
+              <li><a class="dropdown-item" href="../roll-call.html">Roll Call</a></li>
             </ul>
           </li>
         </ul>
@@ -66,7 +66,6 @@
       <div class="col-12 col-md-auto">
         <div class="d-flex gap-2 flex-wrap justify-content-md-end">
           <a href="all-chapters.html" class="btn btn-secondary">Back to All Chapters</a>
-          <!-- <a href="../buy.html?ch=1" class="btn btn-primary">Buy book</a> -->
         </div>
       </div>
     </div>
@@ -276,7 +275,7 @@
 
       <div class="px-3 px-md-4 py-3 border-top border-light border-opacity-10">
         <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
-          <a class="btn btn-outline-light" href="all-chapters.html" aria-disabled="true" tabindex="-1">← All Chapters</a>
+          <a class="btn btn-outline-light" href="all-chapters.html">← All Chapters</a>
           <a class="btn btn-outline-light" href="c-2.html">Next chapter →</a>
         </div>
       </div>
@@ -284,19 +283,19 @@
     </div>
   </section>
 
-  <div class="modal fade" id="pageReader" tabindex="-1" aria-hidden="true">
+  <div class="modal fade" id="pageReader" tabindex="-1" aria-labelledby="pageReaderTitle" aria-hidden="true">
     <div class="modal-dialog modal-fullscreen">
       <div class="modal-content hs-readerModal border border-light border-opacity-10">
         <div class="modal-header border-bottom border-light border-opacity-10">
           <div class="d-flex flex-column">
             <div class="text-uppercase small opacity-75 hs-kicker">Hue Shift</div>
-            <div class="fw-bold">Chapters</div>
+            <div class="fw-bold" id="pageReaderTitle">Chapter Zero pages</div>
           </div>
           <button type="button" class="btn-close btn-close-white ms-auto" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
 
         <div class="modal-body p-0 d-flex flex-column">
-          <div class="swiper hs-readerSwiper flex-grow-1" aria-label="Chapters">
+          <div class="swiper hs-readerSwiper flex-grow-1" role="region" aria-label="Chapter Zero pages">
             <div class="swiper-wrapper" id="hsPagesWrapper"></div>
           </div>
 
@@ -311,10 +310,10 @@
                   <line x1="8" y1="11" x2="14" y2="11"></line>
                 </svg>
               </button>
-              <button class="btn btn-outline-light btn-sm d-inline-flex align-items-center justify-content-center hs-nav hs-readerPrev" type="button" aria-label="Previous slide" tabindex="0" aria-controls="hsPagesWrapper" aria-disabled="false">
+              <button class="btn btn-outline-light btn-sm d-inline-flex align-items-center justify-content-center hs-nav hs-readerPrev" type="button" aria-label="Previous slide" aria-controls="hsPagesWrapper">
                 <span aria-hidden="true" class="hs-caret hs-caret--left"></span>
               </button>
-              <button class="btn btn-outline-light btn-sm d-inline-flex align-items-center justify-content-center hs-nav hs-readerNext" type="button" aria-label="Next slide" tabindex="0" aria-controls="hsPagesWrapper" aria-disabled="false">
+              <button class="btn btn-outline-light btn-sm d-inline-flex align-items-center justify-content-center hs-nav hs-readerNext" type="button" aria-label="Next slide" aria-controls="hsPagesWrapper">
                 <span aria-hidden="true" class="hs-caret hs-caret--right"></span>
               </button>
             </div>

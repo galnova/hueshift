@@ -1,0 +1,315 @@
+/* ==========================================================
+   Homepage hero — the Ne'er-do-wells line up.
+   Default styles are the finished static layout; home.js animates
+   from hidden states when motion is allowed.
+   ========================================================== */
+
+.hm-hero{
+  position:relative;
+  height:100svh;
+  min-height:600px;
+  /* reserve the nav bar's height so the heroes' feet sit at the fold (set by home.js) */
+  padding-bottom:var(--hm-hdr,96px);
+  overflow:hidden;
+  isolation:isolate;
+  display:grid;
+  grid-template-rows:auto minmax(0,1fr);
+  grid-template-columns:minmax(0,1fr);
+}
+
+/* dark backdrop on its own layer so its bottom edge can fade into the page pattern */
+.hm-hero::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-2;
+  background:
+    radial-gradient(70% 60% at 50% 100%,rgba(255,205,41,.16),transparent 70%),
+    radial-gradient(60% 50% at 12% 18%,rgba(180,92,255,.2),transparent 70%),
+    radial-gradient(60% 50% at 88% 22%,rgba(47,139,255,.2),transparent 70%),
+    #05060d;
+  -webkit-mask-image:linear-gradient(#000 78%,transparent);
+  mask-image:linear-gradient(#000 78%,transparent);
+}
+
+.hm-glow{
+  position:absolute;
+  inset:auto -10% 0 -10%;
+  height:75%;
+  /* soft at both ends: no seam at its top, fades out before the hero's bottom edge */
+  -webkit-mask-image:linear-gradient(transparent 0,#000 40%,#000 62%,transparent 96%);
+  mask-image:linear-gradient(transparent 0,#000 40%,#000 62%,transparent 96%);
+  background:conic-gradient(from 180deg at 50% 100%,var(--hs-rainbow-red),var(--hs-rainbow-gold),var(--hs-rainbow-teal),var(--hs-rainbow-blue),var(--hs-rainbow-violet),var(--hs-rainbow-red));
+  filter:blur(80px);
+  opacity:.38;
+  z-index:-1;
+  pointer-events:none;
+}
+
+/* Comic-cover burst: rainbow rays fanning out from behind the group, slowly turning.
+   Centred on Llewellyn's chest; masked so it fades out toward the edges and the copy. */
+.hm-rays{
+  position:absolute;
+  left:50%;
+  top:68%;
+  --hm-ray-size:max(150vw,150vh);
+  width:var(--hm-ray-size);
+  height:var(--hm-ray-size);
+  /* centred with margins, not translate: GSAP folds translate into its transform,
+     which would make the spinning layer orbit instead of turning in place */
+  margin:calc(var(--hm-ray-size) / -2) 0 0 calc(var(--hm-ray-size) / -2);
+  z-index:-1;
+  pointer-events:none;
+  background:repeating-conic-gradient(from 0deg,
+    rgba(255,59,78,.22) 0deg 4deg,  transparent 4deg 15deg,
+    rgba(255,205,41,.2) 15deg 19deg, transparent 19deg 30deg,
+    rgba(62,224,176,.2) 30deg 34deg, transparent 34deg 45deg,
+    rgba(47,139,255,.22) 45deg 49deg, transparent 49deg 60deg,
+    rgba(180,92,255,.22) 60deg 64deg, transparent 64deg 75deg,
+    rgba(255,138,31,.2) 75deg 79deg, transparent 79deg 90deg);
+  -webkit-mask-image:radial-gradient(closest-side,#000 8%,rgba(0,0,0,.65) 30%,transparent 72%);
+  mask-image:radial-gradient(closest-side,#000 8%,rgba(0,0,0,.65) 30%,transparent 72%);
+  /* drawn once, then the whole layer is rotated: compositor-only, no per-frame repaint */
+  will-change:transform;
+  animation:hm-spin 90s linear infinite;
+}
+@keyframes hm-spin{to{rotate:360deg}}
+
+/* Second, slower layer: soft white rays of uneven widths, turning more slowly than the rainbow set.
+   (Same spin, longer duration, so the two layers drift against each other.) */
+.hm-rays--white{
+  background:repeating-conic-gradient(from 0deg,
+    rgba(255,255,255,.10) 0deg 1.5deg,  transparent 1.5deg 9deg,
+    rgba(255,255,255,.07) 9deg 15deg,   transparent 15deg 22deg,
+    rgba(255,255,255,.12) 22deg 23deg,  transparent 23deg 31deg,
+    rgba(255,255,255,.06) 31deg 40deg,  transparent 40deg 47deg,
+    rgba(255,255,255,.09) 47deg 50deg,  transparent 50deg 60deg);
+  animation-duration:220s;
+}
+/* stop spinning while the hero is off screen (class set by home.js) */
+.hm-hero.is-offscreen .hm-rays,
+.hm-hero.is-still .hm-rays{animation-play-state:paused} /* is-still: visitor turned motion off on Roll Call (hs-motion) */
+@media(prefers-reduced-motion:reduce){.hm-rays{animation:none}}
+
+/* Faded purple glow in the centre, behind the whole group (above the rays, below the heroes) */
+.hm-aura{
+  position:absolute;
+  left:50%;
+  top:62%;
+  width:min(95vw,1150px);
+  aspect-ratio:1.5;
+  translate:-50% -50%;
+  z-index:0;
+  pointer-events:none;
+  border-radius:50%;
+  background:radial-gradient(closest-side,rgba(180,92,255,.65),rgba(150,70,240,.34) 45%,rgba(120,50,210,.1) 75%,transparent);
+}
+@media(max-width:767.98px){.hm-aura{top:68%;width:150vw}}
+
+/* rainbow shutters — hidden unless home.js runs the intro.
+   Same rainbow set and #05060d backdrop as Roll Call (.rc-shutters / .rc-intro in roll-call.css);
+   there is no shared token for them yet. */
+.hm-shutters{
+  position:absolute;
+  inset:0;
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  z-index:6;
+  pointer-events:none;
+  visibility:hidden;
+}
+.hm-shutters span:nth-child(1){background:var(--hs-rainbow-red)}
+.hm-shutters span:nth-child(2){background:var(--hs-rainbow-orange)}
+.hm-shutters span:nth-child(3){background:var(--hs-rainbow-gold)}
+.hm-shutters span:nth-child(4){background:var(--hs-rainbow-teal)}
+.hm-shutters span:nth-child(5){background:var(--hs-rainbow-blue)}
+.hm-shutters span:nth-child(6){background:var(--hs-rainbow-violet)}
+
+.hm-flash{
+  position:absolute;
+  inset:0;
+  background:#fff;
+  opacity:0;
+  z-index:7;
+  pointer-events:none;
+  mix-blend-mode:overlay;
+}
+
+/* ---------- copy ---------- */
+.hm-copy{
+  grid-row:1;
+  position:relative;
+  z-index:5;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  padding-top:clamp(10px,2vh,24px);
+}
+
+.hm-title{margin:0;line-height:0}
+.hm-logo{
+  width:clamp(104px,8.5vw,150px);
+  height:auto;
+  box-shadow:0 18px 50px rgba(0,0,0,.6);
+}
+
+.hm-blurb{
+  max-width:560px;
+  margin:10px auto 0;
+  text-wrap:balance;
+  font-size:clamp(.95rem,1.3vw,1.05rem);
+  line-height:1.5;
+  opacity:.9;
+  text-shadow:0 2px 10px rgba(0,0,0,.8);
+}
+
+/* ---------- calls to action: primary / secondary / tertiary ---------- */
+.hm-ctas{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+  margin-top:14px;
+}
+.hm-ctas-main{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:12px;
+}
+
+/* Pill buttons — same pairing as the book banner (gold primary + ghost secondary) */
+.hm-btn{
+  --bs-btn-padding-y:.7rem;
+  --bs-btn-padding-x:1.5rem;
+  --bs-btn-font-size:.82rem;
+  --bs-btn-font-weight:800;
+  --bs-btn-border-radius:999px;
+  --bs-btn-border-width:1px;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+}
+/* primary: the one thing to do */
+.hm-btn--primary{
+  --bs-btn-bg:#ffcd29;
+  --bs-btn-border-color:#ffcd29;
+  --bs-btn-color:#1a0f3b;
+  --bs-btn-hover-bg:#fff;
+  --bs-btn-hover-border-color:#fff;
+  --bs-btn-hover-color:#1a0f3b;
+  --bs-btn-active-bg:#ffe08a;
+  --bs-btn-active-border-color:#ffe08a;
+  --bs-btn-active-color:#1a0f3b;
+  box-shadow:0 10px 28px rgba(255,205,41,.25);
+}
+/* secondary: outlined */
+.hm-btn--secondary{
+  --bs-btn-bg:rgba(0,0,0,.35);
+  --bs-btn-border-color:rgba(255,255,255,.55);
+  --bs-btn-color:#f2f2f2;
+  --bs-btn-hover-bg:rgba(255,255,255,.12);
+  --bs-btn-hover-border-color:#fff;
+  --bs-btn-hover-color:#fff;
+  --bs-btn-active-bg:rgba(255,255,255,.2);
+  --bs-btn-active-border-color:#fff;
+  --bs-btn-active-color:#fff;
+}
+
+/* tertiary: small frosted chips — quieter than the outlined secondary, still clearly buttons */
+.hm-ctas-more{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:8px;
+}
+.hm-link{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:7px 14px;
+  border-radius:999px;
+  background:rgba(255,255,255,.08);
+  color:rgba(242,242,242,.9);
+  font-weight:800;
+  font-size:.7rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  text-decoration:none;
+  backdrop-filter:blur(4px);
+  transition:background-color .2s ease,color .2s ease;
+}
+.hm-link span{color:#ffcd29;transition:transform .2s ease}
+.hm-link:hover{background:rgba(255,255,255,.16);color:#fff}
+.hm-link:hover span{transform:translateX(3px)}
+.hm-link--ext:hover span{transform:translate(2px,-2px)}
+.hm-link:focus-visible{outline:var(--hs-focus-ring);outline-offset:2px} /* site focus ring */
+
+/* ---------- the lineup ---------- */
+.hm-lineup{
+  grid-row:2;
+  position:relative;
+  z-index:1;
+  min-height:0;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  padding-top:clamp(8px,2vh,20px);
+  /* visually centre the group on Llewellyn (the weapons stick out unevenly) */
+  padding-right:3.4vw;
+  pointer-events:none;
+}
+
+.hm-hero-img{
+  flex:0 0 auto;
+  height:100%;
+  width:auto;
+  max-width:none;
+  margin-inline:-1.6vw;
+  transform-origin:50% 100%;
+  filter:drop-shadow(0 30px 50px rgba(0,0,0,.7));
+  user-select:none;
+}
+/* slots: 0 Sadie, 1 Starlot, 2 Llewellyn, 3 Rufus, 4 Blac */
+.hm-hero-img[data-slot="0"]{height:87%;z-index:1;margin-right:-8.5vw} /* Sadie: mace tucks behind the group */
+.hm-hero-img[data-slot="1"],
+.hm-hero-img[data-slot="3"]{height:87%;z-index:2}
+.hm-hero-img[data-slot="2"]{height:100%;z-index:4} /* Llewellyn, the leader, stands a little taller in the centre */
+.hm-hero-img[data-slot="4"]{height:87%;z-index:1;margin-left:-5vw} /* Blac (mirrored copy, faces into the group) */
+
+/* "Open dossier" sits on the orange feature gradient: white text there is ~3:1.
+   A black fill, like the feature's other text boxes, brings it to AA. */
+#featured .btn-outline-light{--bs-btn-bg:#000}
+
+/* Bootstrap's faint focus halo barely shows on the dark hero / orange feature; use the site's gold focus ring */
+.hm-btn:focus-visible,
+#featured .btn:focus-visible{outline:var(--hs-focus-ring);outline-offset:2px;box-shadow:none}
+
+/* space between the hero and the buy banner */
+.hm-hero + section{margin-top:clamp(28px,5vw,56px)}
+
+/* dossiers heading row */
+.hm-section-head{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:6px 16px;
+  margin-bottom:8px;
+}
+
+/* ---------- phones ---------- */
+@media(max-width:767.98px){
+  .hm-hero{grid-template-rows:auto auto;align-content:end;min-height:640px}
+  .hm-blurb{font-size:.92rem;margin-top:10px}
+  .hm-ctas{gap:8px;margin-top:14px}
+  /* tighter buttons via Bootstrap's own button variables (between .btn and .btn-sm) */
+  .hm-btn{--bs-btn-padding-y:.6rem;--bs-btn-padding-x:1.2rem;--bs-btn-font-size:.78rem}
+  .hm-lineup{padding-bottom:1vh;padding-right:11vw}
+  .hm-hero-img{margin-inline:-9vw}
+  .hm-hero-img[data-slot="0"]{height:min(96vw,48svh);margin-right:-26vw}
+  .hm-hero-img[data-slot="1"],
+  .hm-hero-img[data-slot="3"]{height:min(96vw,48svh)}
+  .hm-hero-img[data-slot="2"]{height:min(110vw,55svh)}
+  .hm-hero-img[data-slot="4"]{height:min(96vw,48svh);margin-left:-15vw;z-index:3}
+}

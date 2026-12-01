@@ -1,0 +1,53 @@
+/* ==========================================================
+   Shared theme-music button (built by _js/theme-music.js).
+   Bottom-left, a sibling of .hs-backTop in the bottom-right.
+   ========================================================== */
+.hs-music{
+  position:fixed;
+  left:20px;
+  bottom:20px;
+  z-index:1000; /* same layer as .hs-backTop */
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  height:44px;
+  padding:0 16px 0 14px;
+  border:1px solid rgba(255,255,255,.25);
+  border-radius:999px;
+  background:rgba(0,0,0,.75);
+  color:#f2f2f2;
+  font-weight:800;
+  font-size:.72rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:border-color .2s ease,background-color .2s ease;
+}
+.hs-music[hidden]{display:none}
+.hs-music:hover{border-color:rgba(255,255,255,.6);background:rgba(0,0,0,.9)}
+.hs-music:focus-visible{outline:var(--hs-focus-ring);outline-offset:2px}
+
+.hs-music-icon{display:inline-flex;color:#ffcd29}
+.hs-music-pause{display:none}
+.hs-music[aria-pressed="true"] .hs-music-play{display:none}
+.hs-music[aria-pressed="true"] .hs-music-pause{display:block}
+.hs-music[aria-pressed="true"]{border-color:rgba(255,205,41,.6)}
+
+/* little equaliser, only while playing */
+.hs-music-bars{display:none;align-items:flex-end;gap:2px;height:12px}
+.hs-music[aria-pressed="true"] .hs-music-bars{display:inline-flex}
+.hs-music-bars i{width:3px;height:100%;background:#ffcd29;transform-origin:bottom;animation:hs-eq .9s ease-in-out infinite}
+.hs-music-bars i:nth-child(2){animation-delay:-.3s}
+.hs-music-bars i:nth-child(3){animation-delay:-.6s}
+@keyframes hs-eq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+
+/* room under the last footer row so the fixed buttons never sit on top of a link at the end of the page */
+.has-music .hs-footer{padding-bottom:64px}
+
+@media(max-width:575.98px){
+  .hs-music{min-width:44px;padding:0 14px;justify-content:center} /* icon-only: at least 44x44 like .hs-backTop */
+  .hs-music-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap} /* still named for screen readers */
+}
+@media(prefers-reduced-motion:reduce){
+  .hs-music-bars i{animation:none;transform:scaleY(.7)}
+}

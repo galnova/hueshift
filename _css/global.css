@@ -1,3 +1,16 @@
+/* Shared tokens. Documented in patterns.html (Color System). */
+:root{
+  /* Hero rainbow: homepage rays/shutters, Roll Call shutters and progress bar */
+  --hs-rainbow-red:#ff3b4e;
+  --hs-rainbow-orange:#ff8a1f;
+  --hs-rainbow-gold:#ffcd29;
+  --hs-rainbow-teal:#3ee0b0;
+  --hs-rainbow-blue:#2f8bff;
+  --hs-rainbow-violet:#b45cff;
+  /* Site focus ring: gold, visible on dark, red and navy surfaces */
+  --hs-focus-ring:3px solid #ffcd29;
+}
+
 html, body { height: 100%; }
 
 body.hs-dark{
@@ -9,7 +22,7 @@ body.hs-dark{
   background-repeat:no-repeat;
   background-attachment:fixed;
   background-size:160% 160%;
-  animation:hueShiftGlow 32s ease-in-out infinite;
+  animation:hueShiftGlow 32s ease-in-out 1; /* once, not on a loop (WCAG 2.2.2) */
 }
 
 body.hs-dark::before{
@@ -88,11 +101,6 @@ footer .hs-sub{background-color:transparent}
 .hs-blurb{
   max-width:520px;
   opacity:0.85;
-}
-
-.hs-panel-shell{
-  background:rgba(0,0,0,0.25);
-  backdrop-filter:blur(10px);
 }
 
 .hs-extraTile{width:100%}
@@ -560,6 +568,14 @@ footer .hs-sub{background-color:transparent}
 }
 
 .hs-footer-left .hs-logo{white-space:nowrap}
+
+/* Footer link columns (built by footer-links.js): stacked with a hairline above each on phones;
+   from md up, three columns with no top rule and a thin divider between them.
+   (.border-light already sets the colour on every side.) */
+@media(min-width:768px){
+  .hs-footerCol{border-top:0 !important}
+  .hs-footerCol + .hs-footerCol{border-left-style:solid !important;border-left-width:var(--bs-border-width) !important}
+}
 .hs-footer-left span{letter-spacing:normal}
 
 .hs-heroFrame{
@@ -690,7 +706,7 @@ footer .hs-sub{background-color:transparent}
 }
 
 .hs-tabBar-btn:focus-visible{
-  outline:3px solid #ffcd29;
+  outline:var(--hs-focus-ring);
   outline-offset:2px;
 }
 
@@ -780,14 +796,17 @@ footer .hs-sub{background-color:transparent}
   font-size:20px;
   font-weight:700;
   opacity:0;
+  visibility:hidden; /* hidden from Tab and screen readers until it appears */
   pointer-events:none;
-  transition:opacity .3s ease, transform .3s ease;
+  transition:opacity .3s ease, transform .3s ease, visibility 0s linear .3s;
   z-index:1000;
 }
 
 .hs-backTop.show{
   opacity:1;
+  visibility:visible;
   pointer-events:auto;
+  transition-delay:0s;
 }
 
 .hs-backTop:hover{transform:translateY(-4px)}

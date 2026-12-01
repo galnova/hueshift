@@ -18,13 +18,13 @@
           store: "print",
           label: "Printed Book",
           href: "https://svc.lulu.com/?items=b6ca61cd-b8cd-4258-b7b1-eba754d1d917",
-          ariaLabel: "Buy the Hue Shift Chapter One: Atrocities print copy on Lulu",
+          ariaDetail: "Hue Shift Chapter One: Atrocities, on Lulu",
         },
         {
           store: "digital",
           label: "Digital Book",
           href: "https://www.patreon.com/greyvoth/posts/hue-shift-one-26-162609979?source=storefront",
-          ariaLabel: "Get the Hue Shift Chapter One: Atrocities digital copy on Patreon",
+          ariaDetail: "Hue Shift Chapter One: Atrocities, on Patreon",
         },
       ],
     },
@@ -35,14 +35,20 @@
     //   title: "Hue Shift — Chapter Two: ...",
     //   sub: "...",
     //   links: [
-    //     { label: "Get the Print Copy", href: "https://...", ariaLabel: "..." },
-    //     { label: "Digital on Patreon", href: "https://...", ariaLabel: "..." },
+    //     { store: "print", label: "Printed Book", href: "https://...", ariaDetail: "Hue Shift Chapter Two, on Lulu" },
+    //     { store: "digital", label: "Digital Book", href: "https://...", ariaDetail: "Hue Shift Chapter Two, on Patreon" },
+    //   ],
+    //   (Screen readers hear the button text followed by ariaDetail, e.g. "Printed Book – Hue Shift Chapter Two, on Lulu".
+    //    The visible text comes first so voice-control users can say what they see.)
     //   ],
     // },
   ];
 
   const esc = (s) =>
     String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  // Accessible name = the visible text first, then the detail (WCAG 2.5.3 Label in Name)
+  const nameFor = (text, l) => (l.ariaDetail ? `${text} – ${l.ariaDetail}` : "");
 
   const renderBook = (b) => `
     <div class="hs-promoBanner">
@@ -55,7 +61,7 @@
         ${b.links
           .map(
             (l, i) =>
-              `<a class="hs-promoBanner-cta${i > 0 ? " hs-promoBanner-cta--secondary" : ""}" href="${esc(l.href)}" target="_blank" rel="noopener noreferrer"${l.ariaLabel ? ` aria-label="${esc(l.ariaLabel)}"` : ""}>${esc(l.label)}</a>`
+              `<a class="hs-promoBanner-cta${i > 0 ? " hs-promoBanner-cta--secondary" : ""}" href="${esc(l.href)}" target="_blank" rel="noopener noreferrer"${l.ariaDetail ? ` aria-label="${esc(nameFor(l.label, l))}"` : ""}>${esc(l.label)}</a>`
           )
           .join("")}
       </div>
@@ -77,6 +83,6 @@
     a.href = link.href;
     a.target = "_blank";
     a.rel = "noopener noreferrer";
-    if (link.ariaLabel && !a.hasAttribute("aria-label")) a.setAttribute("aria-label", link.ariaLabel);
+    if (link.ariaDetail && !a.hasAttribute("aria-label")) a.setAttribute("aria-label", nameFor(a.textContent.trim(), link));
   });
 })();

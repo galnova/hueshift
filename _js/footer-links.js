@@ -5,7 +5,6 @@
     {
       id: "footer-prints",
       title: "Support Me",
-      extraClass: "border-md-end border-light border-opacity-10",
       links: [
         { label: "Hue Shift Book - Print", href: "https://svc.lulu.com/?items=b6ca61cd-b8cd-4258-b7b1-eba754d1d917" },
         { label: "Hue Shift Book - Digital", href: "https://www.patreon.com/greyvoth/posts/hue-shift-one-26-162609979?source=storefront" },
@@ -41,8 +40,9 @@
   const html = `
     <div class="row g-0 align-items-stretch">
       ${FOOTER_SECTIONS.map(
-        (s) => `
-        <section class="col-12 col-md-4 py-2 border-top border-light border-opacity-10 border-md-top-0 ${s.extraClass || ""}">
+        // Phones: stacked, hairline above each. Desktop: three columns with dividers (.hs-footerCol in global.css).
+        (s, i) => `
+        <section class="hs-footerCol col-12 col-md-4 py-2 border-top border-light border-opacity-10${i ? " ps-md-4" : ""}">
           <h3 class="h6 m-0 mb-2 text-uppercase small opacity-75" id="${s.id}">${esc(s.title)}</h3>
           <ul class="list-unstyled m-0 d-grid gap-2" aria-labelledby="${s.id}">
             ${s.links

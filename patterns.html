@@ -12,13 +12,13 @@
 <body>
 
 <!-- ── Top nav ── -->
-<nav class="pl-topnav">
+<nav class="pl-topnav" aria-label="Breadcrumb">
   <a href="index.html" class="pl-topnav-home">Hue Shift</a>
-  <span class="pl-topnav-sep">›</span>
-  <span class="pl-topnav-current">Pattern Library</span>
+  <span class="pl-topnav-sep" aria-hidden="true">›</span>
+  <span class="pl-topnav-current" aria-current="page">Pattern Library</span>
 </nav>
 
-<div class="pl-shell">
+<main class="pl-shell" id="main">
 
   <h1 class="pl-page-title">Design System &amp; Pattern Library</h1>
   <p class="pl-page-desc">Visual tokens, typographic styles, and component inventory for Hue Shift.</p>
@@ -29,7 +29,7 @@
   <div class="pl-section">
     <h2 class="pl-section-title">Color System</h2>
 
-    <span class="pl-sublabel">Brand &amp; Background Tokens</span>
+    <h3 class="pl-sublabel">Brand &amp; Background Tokens</h3>
     <div class="pl-swatches">
       <div class="pl-swatch-item">
         <div class="pl-swatch pl-swatch--dark"></div>
@@ -68,7 +68,17 @@
       </div>
     </div>
 
-    <span class="pl-sublabel">Surface &amp; Alpha Tokens</span>
+    <h3 class="pl-sublabel">Hero Rainbow &amp; Focus Tokens</h3>
+    <div class="pl-spec">
+      Defined once on <code>:root</code> in <code>_css/global.css</code>. Use the variables, not the hex values.<br>
+      <code>--hs-rainbow-red</code> #ff3b4e · <code>--hs-rainbow-orange</code> #ff8a1f · <code>--hs-rainbow-gold</code> #ffcd29 ·
+      <code>--hs-rainbow-teal</code> #3ee0b0 · <code>--hs-rainbow-blue</code> #2f8bff · <code>--hs-rainbow-violet</code> #b45cff.
+      Used for the homepage rays and shutters and the Roll Call shutters and progress bar.<br>
+      <code>--hs-focus-ring</code> 3px solid #ffcd29, always with <code>outline-offset:2px</code>:
+      <code>.hs-promoBanner-cta:focus-visible{outline:var(--hs-focus-ring);outline-offset:2px}</code>.
+    </div>
+
+    <h3 class="pl-sublabel">Surface &amp; Alpha Tokens</h3>
     <div class="pl-swatches">
       <div class="pl-swatch-item">
         <div class="pl-swatch pl-swatch--glass"></div>
@@ -92,7 +102,7 @@
       </div>
     </div>
 
-    <span class="pl-sublabel">Gradients</span>
+    <h3 class="pl-sublabel">Gradients</h3>
     <div class="pl-swatches">
       <div class="pl-swatch-item">
         <div class="pl-grad-swatch pl-grad--bg"></div>
@@ -117,15 +127,16 @@
     </div>
 
     <hr class="pl-divider">
-    <span class="pl-sublabel">WCAG 2.1 Contrast Ratios</span>
-    <table class="pl-contrast-table">
+    <h3 class="pl-sublabel" id="pl-contrast-heading">WCAG 2.1 Contrast Ratios</h3>
+    <div class="pl-table-scroll" role="region" aria-labelledby="pl-contrast-heading" tabindex="0">
+    <table class="pl-contrast-table" aria-labelledby="pl-contrast-heading">
       <thead>
         <tr>
-          <th>Foreground</th>
-          <th>Background</th>
-          <th>Ratio</th>
-          <th>AA Normal</th>
-          <th>AA Large</th>
+          <th scope="col">Foreground</th>
+          <th scope="col">Background</th>
+          <th scope="col">Ratio</th>
+          <th scope="col">AA Normal</th>
+          <th scope="col">AA Large</th>
         </tr>
       </thead>
       <tbody>
@@ -166,6 +177,7 @@
         </tr>
       </tbody>
     </table>
+    </div>
   </div>
 
   <!-- ══════════════════════════════════════
@@ -174,20 +186,20 @@
   <div class="pl-section">
     <h2 class="pl-section-title">Typography</h2>
 
-    <span class="pl-sublabel">Typeface · System UI / Sizes · fluid with clamp()</span>
+    <h3 class="pl-sublabel">Typeface · System UI / Sizes · fluid with clamp()</h3>
 
     <div class="pl-type-row">
-      <div class="pl-type-live on-dark">
+      <div class="pl-type-live pl-type-live--dark">
         <span class="pl-specimen--title">Display</span>
       </div>
       <span class="pl-type-spec">.hs-title
 clamp(3rem, 6vw, 5rem)
 fw 800
-Homepage hero</span>
+Chapter / extras page titles</span>
     </div>
 
     <div class="pl-type-row">
-      <div class="pl-type-live on-dark">
+      <div class="pl-type-live pl-type-live--dark">
         <span class="pl-specimen--heroname">NAME</span>
       </div>
       <span class="pl-type-spec">.hs-heroName
@@ -197,7 +209,7 @@ Hero frame character name</span>
     </div>
 
     <div class="pl-type-row">
-      <div class="pl-type-live on-dark">
+      <div class="pl-type-live pl-type-live--dark">
         <span class="pl-specimen--feature-name">Feature Name</span>
       </div>
       <span class="pl-type-spec">.hs-feature__name
@@ -207,7 +219,7 @@ ls .06em · on #000 bg</span>
     </div>
 
     <div class="pl-type-row">
-      <div class="pl-type-live on-dark">
+      <div class="pl-type-live pl-type-live--dark">
         <span class="pl-specimen--subtitle">Subtitle Label</span>
       </div>
       <span class="pl-type-spec">.hs-subtitle
@@ -217,7 +229,7 @@ bg #000 · padding 10px 5px</span>
     </div>
 
     <div class="pl-type-row">
-      <div class="pl-type-live on-dark">
+      <div class="pl-type-live pl-type-live--dark">
         <span class="pl-specimen--sub">SECTION LABEL</span>
       </div>
       <span class="pl-type-spec">.hs-sub
@@ -245,7 +257,7 @@ Reader modals · chapter headers</span>
     </div>
 
     <div class="pl-type-row">
-      <div class="pl-type-live on-dark">
+      <div class="pl-type-live pl-type-live--dark">
         <span class="pl-specimen--feature-kicker">FEATURED EPISODE</span>
       </div>
       <span class="pl-type-spec">.hs-feature__kicker
@@ -254,7 +266,7 @@ opacity .75 · on dark banner</span>
     </div>
 
     <div class="pl-type-row">
-      <div class="pl-type-live on-dark">
+      <div class="pl-type-live pl-type-live--dark">
         <span class="pl-specimen--feature-cta">Read Now →</span>
       </div>
       <span class="pl-type-spec">.hs-feature__cta
@@ -263,7 +275,7 @@ fw 800 · bg #000 inline</span>
     </div>
 
     <div class="pl-type-row">
-      <div class="pl-type-live on-dark">
+      <div class="pl-type-live pl-type-live--dark">
         <span class="pl-specimen--panel-label">PILOT NAME</span>
       </div>
       <span class="pl-type-spec">.hs-panel-label
@@ -301,7 +313,7 @@ Inherited size + line-height</span>
     </div>
 
     <div class="pl-type-row">
-      <div class="pl-type-live on-dark">
+      <div class="pl-type-live pl-type-live--dark">
         <span class="pl-specimen--chip">Combat Specialist</span>
       </div>
       <span class="pl-type-spec">.hs-chip text
@@ -323,48 +335,48 @@ Absolute top of .hs-panel</span>
   <!-- ══════════════════════════════════════
        BUTTONS & ACTIONS
   ══════════════════════════════════════ -->
-  <div class="pl-section">
+  <div class="pl-section" id="buttons-actions">
     <h2 class="pl-section-title">Buttons &amp; Actions</h2>
 
-    <span class="pl-sublabel">Primary &amp; Secondary Actions</span>
+    <h3 class="pl-sublabel">Primary &amp; Secondary Actions</h3>
     <div class="pl-dark-preview-sm">
       <div class="pl-row">
         <div class="pl-cell">
-          <a href="#" class="btn btn-primary">Latest Chapter</a>
+          <a href="#buttons-actions" class="btn btn-primary">Latest Chapter</a>
           <span class="pl-cell-label">.btn-primary<br>bg #0f0c3b · border #fff · color #fff</span>
         </div>
         <div class="pl-cell">
-          <a href="#" class="btn btn-secondary">All Chapters</a>
+          <a href="#buttons-actions" class="btn btn-secondary">All Chapters</a>
           <span class="pl-cell-label">.btn-secondary<br>bg #fff · border #fff · color #000</span>
         </div>
         <div class="pl-cell">
-          <a href="#" class="btn btn-secondary">Back Home</a>
+          <a href="#buttons-actions" class="btn btn-secondary">Back Home</a>
           <span class="pl-cell-label">.btn-secondary<br>Secondary nav action</span>
         </div>
       </div>
     </div>
 
-    <span class="pl-sublabel">Card CTAs - Responsive Width (.hs-cardCtas)</span>
+    <h3 class="pl-sublabel">Card CTAs - Responsive Width (.hs-cardCtas)</h3>
     <div class="pl-dark-preview-sm">
       <div class="hs-cardCtas d-flex flex-wrap gap-2">
-        <a href="#" class="btn btn-secondary">Read Chapter One</a>
-        <a href="#" class="btn btn-outline-light">Buy Chapter One</a>
+        <a href="#buttons-actions" class="btn btn-secondary">Read Chapter One</a>
+        <a href="#buttons-actions" class="btn btn-outline-light">Buy Chapter One</a>
       </div>
     </div>
     <span class="pl-cell-label">.hs-cardCtas .btn · width 100% on mobile &amp; desktop (lg+) · width calc(50% - .25rem) on tablet (768-991px) · used in all-chapters.html cards, which are 2-up at that breakpoint</span>
 
-    <span class="pl-sublabel">Filter / Active States</span>
+    <h3 class="pl-sublabel">Filter / Active States</h3>
     <div class="pl-dark-preview-sm">
       <div class="hs-subPage-header pl-subpage-header-demo">
         <span class="hs-sub">Collection</span>
-        <button class="btn btn-sm btn-outline-light active">All</button>
-        <button class="btn btn-sm btn-outline-light">Pilots</button>
-        <button class="btn btn-sm btn-outline-light">Mechs</button>
+        <button type="button" class="btn btn-sm btn-outline-light active" aria-pressed="true">All</button>
+        <button type="button" class="btn btn-sm btn-outline-light" aria-pressed="false">Pilots</button>
+        <button type="button" class="btn btn-sm btn-outline-light" aria-pressed="false">Mechs</button>
       </div>
     </div>
     <span class="pl-cell-label">.btn.active → bg #5b2220 · border #5b2220 · :focus-visible/:active → bg #fff color #000</span>
 
-    <span class="pl-sublabel">Text CTA - Feature Banner</span>
+    <h3 class="pl-sublabel">Text CTA - Feature Banner</h3>
     <div class="pl-dark-preview-sm">
       <div class="pl-row">
         <div class="pl-cell">
@@ -385,7 +397,7 @@ Absolute top of .hs-panel</span>
   <div class="pl-section">
     <h2 class="pl-section-title">Chips &amp; Badges</h2>
 
-    <span class="pl-sublabel">Role Chips</span>
+    <h3 class="pl-sublabel">Role Chips</h3>
     <div class="pl-dark-preview-sm">
       <div class="hs-heroRole">
         <span class="hs-chip">Pilot</span>
@@ -406,38 +418,38 @@ Absolute top of .hs-panel</span>
   <div class="pl-section">
     <h2 class="pl-section-title">Modals &amp; Reader</h2>
 
-    <span class="pl-sublabel">Reader Modal (#extraReader, #pageReader)</span>
+    <h3 class="pl-sublabel">Reader Modal (#extraReader, #pageReader)</h3>
     <div class="pl-modal-demo">
       <div class="pl-modal-header">
         <div>
           <span class="hs-kicker pl-modal-kicker">CHAPTER 01</span>
           <span class="fw-bold ms-3 pl-modal-title">Episode Title</span>
         </div>
-        <button class="btn btn-sm btn-outline-light pl-modal-close-btn">✕</button>
+        <button type="button" class="btn btn-sm btn-outline-light pl-modal-close-btn" aria-label="Close">✕</button>
       </div>
       <div class="pl-modal-body">
         <div class="pl-modal-img-placeholder">PAGE IMAGE</div>
         <div class="pl-modal-hud">
-          <button class="btn btn-sm btn-outline-light pl-modal-hud-btn">← Prev</button>
+          <button type="button" class="btn btn-sm btn-outline-light pl-modal-hud-btn"><span aria-hidden="true">←</span> Prev</button>
           <span class="pl-modal-pagination">1 / 12</span>
-          <button class="btn btn-sm btn-outline-light pl-modal-hud-btn">Next →</button>
+          <button type="button" class="btn btn-sm btn-outline-light pl-modal-hud-btn">Next <span aria-hidden="true">→</span></button>
         </div>
       </div>
       <div class="pl-modal-footer">
         <span class="pl-modal-footer-label">EXTRAS READER</span>
-        <button class="btn btn-sm btn-outline-light pl-modal-footer-btn">Download</button>
+        <button type="button" class="btn btn-sm btn-outline-light pl-modal-footer-btn">Download</button>
       </div>
     </div>
     <span class="pl-cell-label">.modal-content bg rgba(10,10,12,.92) · .modal-header/.footer bg rgba(0,0,0,.35) · z-index 5000</span>
 
-    <span class="pl-sublabel">Reader HUD (.hs-readerHud)</span>
+    <h3 class="pl-sublabel">Reader HUD (.hs-readerHud)</h3>
     <div class="pl-spec">
       Positioned <code>absolute left/right/bottom: 12px</code>. Background <code>rgba(0,0,0,.45)</code>, border <code>rgba(255,255,255,.10)</code>, border-radius <code>14px</code>, <code>backdrop-filter: blur(10px)</code>, z-index <code>50</code>.<br>
       Pagination: <code>.hs-readerPagination</code> - fw700 · ls .06em · text-shadow for legibility.<br>
       Hidden via <code>.hs-readerModal.hs-hideHud</code> toggle (JS).
     </div>
 
-    <span class="pl-sublabel">Page Frame &amp; Image</span>
+    <h3 class="pl-sublabel">Page Frame &amp; Image</h3>
     <div class="pl-spec">
       <code>.hs-pageFrame</code> - flex center · height <code>calc(100vh - 260px)</code> desktop, <code>calc(100vh - 240px)</code> md+.<br>
       <code>.hs-pageImg</code> - max-width <code>min(1100px, 72vw)</code> · max-height <code>calc(100vh - 320px)</code> · object-fit contain.<br>
@@ -451,7 +463,7 @@ Absolute top of .hs-panel</span>
   <div class="pl-section">
     <h2 class="pl-section-title">Glass &amp; Surfaces</h2>
 
-    <span class="pl-sublabel">Glass - Header &amp; Footer</span>
+    <h3 class="pl-sublabel">Glass - Header &amp; Footer</h3>
     <div class="pl-dark-preview">
       <div class="hs-glass pl-glass-demo-inner">
         <span class="pl-demo-text">Frosted glass surface</span>
@@ -459,7 +471,7 @@ Absolute top of .hs-panel</span>
     </div>
     <span class="pl-cell-label">.hs-glass · bg rgba(15,15,18,.62) · backdrop-filter blur(12px)</span>
 
-    <span class="pl-sublabel">Panel Shell - Chapter wrapper</span>
+    <h3 class="pl-sublabel">Panel Shell - Chapter wrapper</h3>
     <div class="pl-dark-preview">
       <div class="hs-panel-shell pl-panel-shell-demo-inner">
         <span class="pl-demo-text--layer">Deep shell with diagonal stripe overlay and gradient background.</span>
@@ -467,7 +479,7 @@ Absolute top of .hs-panel</span>
     </div>
     <span class="pl-cell-label">.hs-panel-shell · gradient #360f0b→#103b7c · blur(10px) · shadow 0 18px 55px rgba(0,0,0,.45)</span>
 
-    <span class="pl-sublabel">Dossier Container</span>
+    <h3 class="pl-sublabel">Dossier Container</h3>
     <div class="pl-dark-preview-sm">
       <div class="hs-dossier pl-dossier-demo-inner">
         <span class="pl-demo-text--sm">Character data container</span>
@@ -482,7 +494,7 @@ Absolute top of .hs-panel</span>
   <div class="pl-section">
     <h2 class="pl-section-title">Feature Banner</h2>
 
-    <span class="pl-sublabel">.hs-feature - full-width linked banner</span>
+    <h3 class="pl-sublabel">.hs-feature - full-width linked banner</h3>
     <div class="pl-feature-demo">
       <div class="hs-feature__overlay"></div>
       <div class="hs-feature__content">
@@ -502,19 +514,22 @@ Absolute top of .hs-panel</span>
   <!-- ══════════════════════════════════════
        PROMO BANNER
   ══════════════════════════════════════ -->
-  <div class="pl-section">
+  <div class="pl-section" id="promo-banner">
     <h2 class="pl-section-title">Promo Banner</h2>
 
-    <span class="pl-sublabel">.hs-promoBanner - full-width linked CTA banner</span>
+    <h3 class="pl-sublabel">.hs-promoBanner - book banner with a primary (print) and secondary (digital) CTA, rendered by _js/promo-banner.js</h3>
     <div class="pl-dark-preview">
-      <a href="#" class="hs-promoBanner">
+      <div class="hs-promoBanner">
         <div class="hs-promoBanner-body">
-          <span class="hs-promoBanner-kicker">Digital Copy Available</span>
+          <span class="hs-promoBanner-kicker">Now in Print &amp; Digital</span>
           <span class="hs-promoBanner-title">Hue Shift — Chapter One: Atrocities</span>
-          <span class="hs-promoBanner-sub">Own the full chapter and support the series on Patreon.</span>
+          <span class="hs-promoBanner-sub">Own the full chapter and support the series.</span>
         </div>
-        <span class="hs-promoBanner-cta">Get it on Patreon →</span>
-      </a>
+        <div class="hs-promoBanner-actions">
+          <a class="hs-promoBanner-cta" href="#promo-banner">Printed Book</a>
+          <a class="hs-promoBanner-cta hs-promoBanner-cta--secondary" href="#promo-banner">Digital Book</a>
+        </div>
+      </div>
     </div>
     <span class="pl-cell-label">.hs-promoBanner · gradient #1a0f3b→#0f2a5c→#1a0f3b · border rgba(255,255,255,.14) · rainbow gradient ring via ::before (mask-composite exclude, 8s shift loop)</span>
 
@@ -525,7 +540,7 @@ Absolute top of .hs-panel</span>
       <code>.hs-promoBanner-cta</code> - pill CTA · bg #ffcd29 → #fff on hover · fw800 · uppercase · ls .08em.<br>
       Hover/focus: border brightens to <code>rgba(255,205,41,.55)</code> and shadow deepens - no position shift.<br>
       <strong>Mobile (&lt;576px):</strong> stacks to a column and the CTA becomes full width.<br>
-      Used on <code>index.html</code>, <code>_chapters/c-1.html</code>, and <code>_chapters/c-2.html</code> to promote (or cross-promote) the Chapter One digital copy on Patreon.
+      Pages add <code>&lt;div data-promo-banner&gt;&lt;/div&gt;</code> and load <code>_js/promo-banner.js</code>; books and links live in its <code>BOOKS</code> array. Used on <code>index.html</code>, <code>roll-call.html</code> and the chapter pages.
     </div>
   </div>
 
@@ -535,12 +550,12 @@ Absolute top of .hs-panel</span>
   <div class="pl-section">
     <h2 class="pl-section-title">Hero Frame</h2>
 
-    <span class="pl-sublabel">.hs-heroFrame - character image header</span>
+    <h3 class="pl-sublabel">.hs-heroFrame - character image header</h3>
     <div class="pl-hero-demo">
       <div class="hs-heroShade"></div>
       <div class="hs-heroText">
         <p class="hs-sub d-inline-block mb-1">Squadron Alpha</p>
-        <h2 class="hs-heroName">Pilot Callsign</h2>
+        <p class="hs-heroName">Pilot Callsign</p>
         <div class="hs-heroRole">
           <span class="hs-chip">Pilot</span>
           <span class="hs-chip">Squadron Leader</span>
@@ -562,7 +577,7 @@ Absolute top of .hs-panel</span>
   <div class="pl-section">
     <h2 class="pl-section-title">Dossier Component</h2>
 
-    <span class="pl-sublabel">Label/value grid for character metadata</span>
+    <h3 class="pl-sublabel">Label/value grid for character metadata</h3>
     <div class="pl-dark-preview-sm">
       <div class="hs-dossier pl-dossier-demo">
         <div class="hs-dossier__row">
@@ -596,7 +611,7 @@ Absolute top of .hs-panel</span>
   <div class="pl-section">
     <h2 class="pl-section-title">Character Panels</h2>
 
-    <span class="pl-sublabel">.hs-panel - homepage dossier cards</span>
+    <h3 class="pl-sublabel">.hs-panel - homepage dossier cards</h3>
     <div class="row g-3">
       <div class="col-6 col-md-4">
         <div class="pl-panel-demo">
@@ -623,11 +638,11 @@ Absolute top of .hs-panel</span>
   <div class="pl-section">
     <h2 class="pl-section-title">Tiles</h2>
 
-    <span class="pl-sublabel">Page &amp; Extras Tiles</span>
+    <h3 class="pl-sublabel">Page &amp; Extras Tiles</h3>
     <div class="row g-3">
       <div class="col-6 col-md-3">
-        <button class="hs-pageTile">
-          <div class="pl-tile-img pl-tile-img--dark"></div>
+        <button type="button" class="hs-pageTile">
+          <span class="pl-tile-img pl-tile-img--dark"></span>
           <span class="pl-tile-label">Chapter 01</span>
         </button>
         <span class="pl-cell-label">.hs-pageTile<br>bg #051937 · border #6b5757</span>
@@ -648,42 +663,42 @@ Absolute top of .hs-panel</span>
   <!-- ══════════════════════════════════════
        NAVIGATION & FOOTER
   ══════════════════════════════════════ -->
-  <div class="pl-section">
+  <div class="pl-section" id="navigation-footer">
     <h2 class="pl-section-title">Navigation &amp; Footer</h2>
 
-    <span class="pl-sublabel">Site Header (.hs-glass)</span>
+    <h3 class="pl-sublabel">Site Header (.hs-glass)</h3>
     <div class="pl-dark-preview-sm">
       <div class="hs-glass pl-nav-demo-inner">
         <div class="pl-nav-demo-row">
           <span class="hs-logo pl-text-light">HUE SHIFT</span>
           <div class="d-flex gap-2">
-            <a href="#" class="btn btn-sm btn-outline-light">Episodes</a>
-            <a href="#" class="btn btn-sm btn-outline-light">Extras</a>
+            <a href="#navigation-footer" class="btn btn-sm btn-outline-light">Episodes</a>
+            <a href="#navigation-footer" class="btn btn-sm btn-outline-light">Extras</a>
           </div>
         </div>
       </div>
     </div>
     <span class="pl-cell-label">.hs-glass · position sticky · z-index 4000 · navbar z-index 4100 · dropdowns 4200</span>
 
-    <span class="pl-sublabel">Section Filter (.hs-subPage-header)</span>
+    <h3 class="pl-sublabel">Section Filter (.hs-subPage-header)</h3>
     <div class="pl-dark-preview-sm">
       <div class="hs-subPage-header pl-subpage-header-demo">
         <span class="hs-sub">Collection</span>
-        <button class="btn btn-sm btn-outline-light active">All</button>
-        <button class="btn btn-sm btn-outline-light">Pilots</button>
-        <button class="btn btn-sm btn-outline-light">Mechs</button>
+        <button type="button" class="btn btn-sm btn-outline-light active" aria-pressed="true">All</button>
+        <button type="button" class="btn btn-sm btn-outline-light" aria-pressed="false">Pilots</button>
+        <button type="button" class="btn btn-sm btn-outline-light" aria-pressed="false">Mechs</button>
       </div>
     </div>
     <span class="pl-cell-label">.hs-subPage-header · flex · gap 12px · mobile: wrap/stack · md+: row space-between</span>
 
-    <span class="pl-sublabel">Back to Top</span>
+    <h3 class="pl-sublabel">Back to Top</h3>
     <div class="pl-dark-preview-flex">
-      <a href="#" class="hs-backTop pl-backtop-static show">↑</a>
+      <a href="#top" class="hs-backTop pl-backtop-static show" aria-label="Back to top">↑</a>
       <span class="pl-demo-desc">Fixed bottom-right 20px · 44×44px · opacity 0→1 via .show · hover translateY(−4px)</span>
     </div>
     <span class="pl-cell-label">.hs-backTop · z-index 1000 · bg rgba(0,0,0,.75) · border rgba(255,255,255,.25)</span>
 
-    <span class="pl-sublabel">Site Footer</span>
+    <h3 class="pl-sublabel">Site Footer</h3>
     <div class="pl-dark-preview-sm">
       <div class="hs-glass pl-footer-demo-inner">
         <div class="hs-footer-inner">
@@ -693,8 +708,8 @@ Absolute top of .hs-panel</span>
             <span class="pl-text-light">© 2024</span>
           </div>
           <div class="d-flex gap-2">
-            <a href="#" class="btn btn-sm btn-outline-light">IG</a>
-            <a href="#" class="btn btn-sm btn-outline-light">TT</a>
+            <a href="#navigation-footer" class="btn btn-sm btn-outline-light">IG<span class="visually-hidden"> (Instagram)</span></a>
+            <a href="#navigation-footer" class="btn btn-sm btn-outline-light">TT<span class="visually-hidden"> (TikTok)</span></a>
           </div>
         </div>
       </div>
@@ -708,7 +723,7 @@ Absolute top of .hs-panel</span>
   <div class="pl-section">
     <h2 class="pl-section-title">Effects &amp; Animations</h2>
 
-    <span class="pl-sublabel">Visual Textures &amp; Transitions</span>
+    <h3 class="pl-sublabel">Visual Textures &amp; Transitions</h3>
     <div class="pl-effect-row">
       <div class="pl-effect-item">
         <div class="pl-effect-preview pl-effect--glow"></div>
@@ -744,21 +759,21 @@ Absolute top of .hs-panel</span>
   <div class="pl-section">
     <h2 class="pl-section-title">Spacing &amp; Z-Index</h2>
 
-    <span class="pl-sublabel">Z-Index Stack</span>
-    <table class="pl-z-table">
-      <tr><td class="pl-z-val">−1</td><td>Body dot-grid overlay (fixed, body::before)</td></tr>
-      <tr><td class="pl-z-val">0–4</td><td>Panel pseudo-element layers (stripe, content)</td></tr>
-      <tr><td class="pl-z-val">5–8</td><td>Panel rainbow border · banner · label</td></tr>
-      <tr><td class="pl-z-val">50</td><td>Reader HUD (.hs-readerHud)</td></tr>
-      <tr><td class="pl-z-val">1000</td><td>Back to top (.hs-backTop, fixed)</td></tr>
-      <tr><td class="pl-z-val">4000</td><td>Site header (header.hs-glass)</td></tr>
-      <tr><td class="pl-z-val">4100</td><td>Navbar within header</td></tr>
-      <tr><td class="pl-z-val">4200</td><td>Dropdown menus</td></tr>
-      <tr><td class="pl-z-val">4900</td><td>Modal backdrop</td></tr>
-      <tr><td class="pl-z-val">5000</td><td>Modals (.modal)</td></tr>
+    <h3 class="pl-sublabel" id="pl-z-heading">Z-Index Stack</h3>
+    <table class="pl-z-table" aria-labelledby="pl-z-heading">
+      <tr><th scope="row" class="pl-z-val">−1</th><td>Body dot-grid overlay (fixed, body::before)</td></tr>
+      <tr><th scope="row" class="pl-z-val">0–4</th><td>Panel pseudo-element layers (stripe, content)</td></tr>
+      <tr><th scope="row" class="pl-z-val">5–8</th><td>Panel rainbow border · banner · label</td></tr>
+      <tr><th scope="row" class="pl-z-val">50</th><td>Reader HUD (.hs-readerHud)</td></tr>
+      <tr><th scope="row" class="pl-z-val">1000</th><td>Back to top (.hs-backTop, fixed)</td></tr>
+      <tr><th scope="row" class="pl-z-val">4000</th><td>Site header (header.hs-glass)</td></tr>
+      <tr><th scope="row" class="pl-z-val">4100</th><td>Navbar within header</td></tr>
+      <tr><th scope="row" class="pl-z-val">4200</th><td>Dropdown menus</td></tr>
+      <tr><th scope="row" class="pl-z-val">4900</th><td>Modal backdrop</td></tr>
+      <tr><th scope="row" class="pl-z-val">5000</th><td>Modals (.modal)</td></tr>
     </table>
 
-    <span class="pl-sublabel">Responsive Breakpoints</span>
+    <h3 class="pl-sublabel">Responsive Breakpoints</h3>
     <div class="pl-bp-row">
       <div class="pl-bp-chip"><strong>Mobile</strong>max-width 600px<br>Logo 60px · Tiles 220px</div>
       <div class="pl-bp-chip"><strong>Tablet (md)</strong>min-width 768px<br>Tiles 240px · SubPage row</div>
@@ -766,25 +781,25 @@ Absolute top of .hs-panel</span>
       <div class="pl-bp-chip"><strong>XL</strong>min-width 1200px<br>Bootstrap container max-width</div>
     </div>
 
-    <span class="pl-sublabel">Key Spacing Values</span>
+    <h3 class="pl-sublabel">Key Spacing Values</h3>
     <div class="pl-spec">
       Feature border: <code>10px</code> · Rainbow border padding ring: <code>10px</code> · SubPage gap: <code>12px</code> · Footer-left gap: <code>12px</code> · Dossier col gap: <code>14px</code> · Dossier padding: <code>18px</code> · HeroText inset: <code>22px</code> · Panel label offset: <code>24px</code> · Logo desktop: <code>80px</code> · Logo mobile: <code>60px</code>
     </div>
   </div>
 
   <!-- ══════════════════════════════════════
-       DEPENDENCIES
+       DEPENDENCIES & CONVENTIONS
   ══════════════════════════════════════ -->
   <div class="pl-section">
     <h2 class="pl-section-title">Dependencies &amp; Conventions</h2>
 
-    <span class="pl-sublabel">Libraries</span>
+    <h3 class="pl-sublabel">Libraries</h3>
     <div class="pl-spec">
       <strong>Bootstrap 5.3.3</strong> (CDN) - grid, utilities, navbar, modal, buttons. Custom property overrides in <code>global.css</code>.<br>
       <strong>Swiper 11</strong> (CDN) - chapter cover carousels, image reader. <code>--swiper-theme-color: rgba(255,255,255,.9)</code>. Custom nav via <code>.hs-nav</code> (40×40px, border-radius 14px) and <code>.hs-caret--left/right</code>.
     </div>
 
-    <span class="pl-sublabel">Class Naming (.hs- prefix)</span>
+    <h3 class="pl-sublabel">Class Naming (.hs- prefix)</h3>
     <div class="pl-spec">
       <strong>Block</strong> &nbsp;<code>.hs-panel</code> · <code>.hs-feature</code> · <code>.hs-dossier</code> · <code>.hs-hero</code><br>
       <strong>Element</strong> &nbsp;<code>.hs-panel-label</code> · <code>.hs-feature__name</code> · <code>.hs-dossier__row</code><br>
@@ -793,7 +808,7 @@ Absolute top of .hs-panel</span>
     </div>
   </div>
 
-</div><!-- /pl-shell -->
+</main><!-- /pl-shell -->
 
 </body>
 </html>

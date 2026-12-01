@@ -23,29 +23,6 @@
   }
 }
 
-.hs-swiper{
-  --swiper-theme-color:rgba(255,255,255,0.9);
-}
-
-.hs-swiper .swiper-wrapper {
-  margin-bottom: 24px;
-}
-
-.hs-pagination{
-  position:static;
-  text-align:left;
-}
-
-.hs-pagination .swiper-pagination-bullet{
-  width:10px;
-  height:10px;
-  opacity:.55;
-}
-
-.hs-pagination .swiper-pagination-bullet-active{
-  opacity:1;
-}
-
 .hs-nav{
   width:40px;
   height:40px;
@@ -96,13 +73,6 @@
   opacity:.8;
 }
 
-.hs-panel-body{
-  position:relative;
-  z-index:1;
-}
-
-.ratio-9x16{--bs-aspect-ratio:177.7778%;}
-
 @media(prefers-reduced-motion:reduce){
   .hs-panel-shell::before{
     opacity:.7;
@@ -124,14 +94,13 @@ body.no-panel-hover .hs-panel:focus-visible::before {
   opacity: .55 !important;
 }
 
-.chapter-subtitle {
-  color: #92daef;
+/* Shorter character tile used in the dossier pages' "Other Dossiers" row */
+.hs-panel.hs-panel--compact{
+  height:420px;
 }
 
-.container-full {
-  width: 100%;
-  padding-left: 1.5rem;
-  padding-right: 1.5rem;
+.chapter-subtitle {
+  color: #92daef;
 }
 
 .hs-cardCtas .btn{
@@ -142,4 +111,12 @@ body.no-panel-hover .hs-panel:focus-visible::before {
   .hs-cardCtas .btn{
     width:calc(50% - 0.25rem);
   }
+}
+/* Reader close button: Bootstrap's 25% blue focus ring is too faint on the
+   dark reader header. .btn-close-white's invert filter also inverts the
+   outline, so #000 here renders as a white ring. */
+:is(#extraReader,#pageReader) .btn-close:focus-visible{
+  outline:2px solid #000;
+  outline-offset:2px;
+  box-shadow:none;
 }
