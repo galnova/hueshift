@@ -22,7 +22,7 @@
         <img src="../_img/hs-logo.jpg" alt="Hue Shift" class="hs-brand-logo">
       </a>
 
-      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#hsNav">
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#hsNav" aria-controls="hsNav" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
 
@@ -30,26 +30,26 @@
         <ul class="navbar-nav gap-md-3 mt-3 mt-md-0 align-items-md-center">
 
           <li class="nav-item"><a class="nav-link" href="https://greyvoth.com/">Greyvoth</a></li>
-          <li class="nav-item"><a class="nav-link" aria-current="page" href="../index.html">Hue Shift</a></li>
+          <li class="nav-item"><a class="nav-link" href="../index.html">Hue Shift</a></li>
 
           <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle active" href="#" id="chaptersDropdown" data-bs-toggle="dropdown">
+            <a class="nav-link dropdown-toggle active" href="#" id="chaptersDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
               Chapters
             </a>
-            <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end">
-              <li><a class="dropdown-item active" href="../_chapters/all-chapters.html">All Chapters</a></li>
+            <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end" aria-labelledby="chaptersDropdown">
+              <li><a class="dropdown-item active" aria-current="page" href="../_chapters/all-chapters.html">All Chapters</a></li>
               <li><a class="dropdown-item" href="../_chapters/c-1.html">Chapter One</a></li>
               <li><a class="dropdown-item" href="../_chapters/c-2.html">Chapter Two</a></li>
             </ul>
           </li>
 
           <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" id="extrasDropdown" data-bs-toggle="dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="extrasDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
               Extras
             </a>
-            <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end">
+            <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end" aria-labelledby="extrasDropdown">
               <li><a class="dropdown-item" href="../extras.html">More Content</a></li>
-              <li><a class="dropdown-item" href="../mechs.html">Mech Highlight</a></li>
+              <li><a class="dropdown-item" href="../roll-call.html">Roll Call</a></li>
             </ul>
           </li>
         </ul>
@@ -76,17 +76,17 @@
     </p>
   </section>
 
-  <section class="container-full pb-5">
+  <section class="container-fluid px-4 pb-5">
     <div class="row g-4">
 
-      <div class="col-12 col-md-6 col-lg-4 gap-2">
+      <div class="col-12 col-md-6 col-lg-4">
         <article class="hs-panel p-4 h-100 d-flex flex-column">
           <div class="hs-coverWrap mb-3">
-            <img src="../_chapters/_img/ch1/hs-1-cover.png" class="w-100 hs-cover" alt="Chapter One: Atrocities">
+            <img src="../_chapters/_img/ch1/hs-1-cover.png" class="w-100 hs-cover" alt="">
           </div>
           <div class="mt-auto">
             <h3 class="h4 mb-3">Chapter One: <span class="chapter-subtitle">Atrocities</span></h3>
-            <p class="opacity-90 mb-4">The first chapter is live now. The team returns from their 50th mission, and everything goes off the rails.</p>
+            <p class="mb-4">The first chapter is live now. The team returns from their 50th mission, and everything goes off the rails.</p>
             <div class="hs-cardCtas d-flex flex-wrap gap-2">
               <a class="btn btn-secondary" href="c-1.html">Read Chapter One</a>
               <a class="btn btn-outline-light" data-book-link="ch1 print" href="https://svc.lulu.com/?items=b6ca61cd-b8cd-4258-b7b1-eba754d1d917" target="_blank" rel="noopener noreferrer">Buy Print</a>
@@ -96,14 +96,14 @@
         </article>
       </div>
 
-      <div class="col-12 col-md-6 col-lg-4 gap-2">
+      <div class="col-12 col-md-6 col-lg-4">
         <article class="hs-panel p-4 h-100 d-flex flex-column">
           <div class="hs-coverWrap mb-3">
-            <img src="../_chapters/_img/ch2/hs-i2-1-cover.png" class="w-100 hs-cover" alt="Chapter Two: Penultimate">
+            <img src="../_chapters/_img/ch2/hs-i2-1-cover.png" class="w-100 hs-cover" alt="">
           </div>
           <div class="mt-auto">
             <h3 class="h4 mb-3">Chapter Two: <span class="chapter-subtitle">Penultimate</span></h3>
-            <p class="opacity-90 mb-4">After Llewellyn's retirement party, Sadie binge-watches her favorite show. Can the Ne'er-do-Wells make it back home?</p>
+            <p class="mb-4">After Llewellyn's retirement party, Sadie binge-watches her favorite show. Can the Ne'er-do-Wells make it back home?</p>
             <div class="hs-cardCtas d-flex flex-wrap gap-2">
               <a class="btn btn-secondary" href="c-2.html">Read Chapter Two</a>
             </div>
@@ -111,11 +111,11 @@
         </article>
       </div>
 
-      <div class="col-12 col-md-6 col-lg-4 gap-2">
+      <div class="col-12 col-md-6 col-lg-4">
         <article class="hs-panel p-4 h-100 d-flex flex-column justify-content-center align-items-center text-center">
           <div class="text-uppercase small opacity-75 mb-3">More chapters coming</div>
           <h3 class="h4 mb-3">Coming Soon</h3>
-          <p class="opacity-90 mb-4">Additional chapters will appear here once they are ready. Check back for new Hue Shift releases.</p>
+          <p class="mb-4">Additional chapters will appear here once they are ready. Check back for new Hue Shift releases.</p>
         </article>
       </div>
 

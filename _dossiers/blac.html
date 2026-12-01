@@ -11,7 +11,9 @@
   <link href="../_css/chapters.css" rel="stylesheet">
 </head>
 
-<body class="hs-dark d-flex flex-column min-vh-100">
+<body id="top" class="hs-dark d-flex flex-column min-vh-100">
+
+<a href="#top" class="hs-backTop" aria-label="Back to top">↑</a>
 
 <header class="container-fluid hs-glass border-bottom border-light border-opacity-10">
   <div class="container">
@@ -31,25 +33,25 @@
             <a class="nav-link" href="https://greyvoth.com/">Greyvoth</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" aria-current="page" href="../index.html">Hue Shift</a>
+            <a class="nav-link" href="../index.html">Hue Shift</a>
           </li>
           <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" id="chaptersDropdown" data-bs-toggle="dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="chaptersDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
               Chapters
             </a>
-            <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end">
+            <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end" aria-labelledby="chaptersDropdown">
               <li><a class="dropdown-item" href="../_chapters/all-chapters.html">All Chapters</a></li>
               <li><a class="dropdown-item" href="../_chapters/c-1.html">Chapter One</a></li>
               <li><a class="dropdown-item" href="../_chapters/c-2.html">Chapter Two</a></li>
             </ul>
           </li>
           <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" id="extrasDropdown" data-bs-toggle="dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="extrasDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
               Extras
             </a>
-            <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end">
+            <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end" aria-labelledby="extrasDropdown">
               <li><a class="dropdown-item" href="../extras.html">More Content</a></li>
-              <li><a class="dropdown-item" href="../mechs.html">Mech Highlight</a></li>
+              <li><a class="dropdown-item" href="../roll-call.html">Roll Call</a></li>
             </ul>
           </li>
         </ul>
@@ -63,7 +65,7 @@
 
     <div class="hs-subPage-header">
       <div class="hs-sub">NE'ER-DO-WELL PROFILE</div>
-      <a href="../index.html#dossiers" class="btn btn-primary btn-sm">← Back to Dossiers</a><a href="../_dossiers/llew.html" class="btn btn-secondary btn-sm">Llewellyn</a><a href="../_dossiers/sad.html" class="btn btn-secondary btn-sm">Sadie</a><a href="../_dossiers/blac.html" class="btn btn-secondary btn-sm active">Blac</a><a href="../_dossiers/star.html" class="btn btn-secondary btn-sm">Starlot</a><a href="../_dossiers/rufus.html" class="btn btn-secondary btn-sm">Rufus</a>
+      <a href="../index.html#dossiers" class="btn btn-primary btn-sm">← Back to Dossiers</a><a href="../_dossiers/llew.html" class="btn btn-secondary btn-sm">Llewellyn</a><a href="../_dossiers/sad.html" class="btn btn-secondary btn-sm">Sadie</a><a href="../_dossiers/blac.html" class="btn btn-secondary btn-sm active" aria-current="page">Blac</a><a href="../_dossiers/star.html" class="btn btn-secondary btn-sm">Starlot</a><a href="../_dossiers/rufus.html" class="btn btn-secondary btn-sm">Rufus</a>
     </div>
 
     <div class="row g-4">
@@ -127,37 +129,33 @@
               <div>
                 <h3 class="m-0">Blac Illustrations</h3>
               </div>
-
-              <!-- <a class="btn btn-outline-light btn-sm" href="" target="_blank" rel="noopener noreferrer">
-                Buy a print
-              </a> -->
             </div>
 
             <div class="row g-3 g-md-4 hs-extrasGrid mt-2 justify-content-center">
               <div class="col-6 col-md-4 col-lg-3">
-                <button type="button" class="hs-pageTile hs-extraTile" data-group="set1" data-bs-toggle="modal" data-bs-target="#extraReader" data-full="../_img/_blac/blac-concept.jpg" aria-label="Open Blac Concept">
-                  <img src="../_img/_blac/blac-concept.jpg" alt="Blac Concept" loading="lazy" decoding="async">
+                <button type="button" class="hs-pageTile hs-extraTile" data-group="set1" data-bs-toggle="modal" data-bs-target="#extraReader" data-full="../_img/_blac/blac-concept.jpg">
+                  <img src="../_img/_blac/blac-concept.jpg" alt="" loading="lazy" decoding="async">
                   <span class="hs-pageNum">Blac Concept</span>
                 </button>
               </div>
 
               <div class="col-6 col-md-4 col-lg-3">
-                <button type="button" class="hs-pageTile hs-extraTile" data-group="set1" data-bs-toggle="modal" data-bs-target="#extraReader" data-full="../_img/_blac/char-hs-blac-2.jpg" aria-label="Open Blac Profile">
-                  <img src="../_img/_blac/char-hs-blac-2.jpg" alt="Blac Profile" loading="lazy" decoding="async">
+                <button type="button" class="hs-pageTile hs-extraTile" data-group="set1" data-bs-toggle="modal" data-bs-target="#extraReader" data-full="../_img/_blac/char-hs-blac-2.jpg">
+                  <img src="../_img/_blac/char-hs-blac-2.jpg" alt="" loading="lazy" decoding="async">
                   <span class="hs-pageNum">Blac - Profile</span>
                 </button>
               </div>
 
               <div class="col-6 col-md-4 col-lg-3">
-                <button type="button" class="hs-pageTile hs-extraTile" data-group="set1" data-bs-toggle="modal" data-bs-target="#extraReader" data-full="../_img/_blac/blac-Jump-sm.jpg" aria-label="Open Blac Jump">
-                  <img src="../_img/_blac/blac-Jump-sm.jpg" alt="Blac Jump" loading="lazy" decoding="async">
+                <button type="button" class="hs-pageTile hs-extraTile" data-group="set1" data-bs-toggle="modal" data-bs-target="#extraReader" data-full="../_img/_blac/blac-Jump-sm.jpg">
+                  <img src="../_img/_blac/blac-Jump-sm.jpg" alt="" loading="lazy" decoding="async">
                   <span class="hs-pageNum">Blac - Jump</span>
                 </button>
               </div>
 
               <div class="col-6 col-md-4 col-lg-3">
-                <button type="button" class="hs-pageTile hs-extraTile" data-group="set1" data-bs-toggle="modal" data-bs-target="#extraReader" data-full="../_img/_blac/Blac-New.jpg" aria-label="Open Blac Full">
-                  <img src="../_img/_blac/Blac-New.jpg" alt="Blac Full" loading="lazy" decoding="async">
+                <button type="button" class="hs-pageTile hs-extraTile" data-group="set1" data-bs-toggle="modal" data-bs-target="#extraReader" data-full="../_img/_blac/Blac-New.jpg">
+                  <img src="../_img/_blac/Blac-New.jpg" alt="" loading="lazy" decoding="async">
                   <span class="hs-pageNum">Blac - Full</span>
                 </button>
               </div>
@@ -177,7 +175,7 @@
             <div class="row g-3 hs-tiles justify-content-center">
 
               <div class="col-12 col-md-6 col-lg-3">
-                <a href="llew.html" class="hs-panel hs-panel--llew" style="height:420px">
+                <a href="llew.html" class="hs-panel hs-panel--llew hs-panel--compact">
                   <div class="hs-panel-banner">The Leader</div>
                   <img src="../_img/char-hs-llew.png" alt="">
                   <div class="hs-panel-label">LLEWELLYN</div>
@@ -185,7 +183,7 @@
               </div>
 
               <div class="col-12 col-md-6 col-lg-3">
-                <a href="star.html" class="hs-panel hs-panel--starlot" style="height:420px">
+                <a href="star.html" class="hs-panel hs-panel--starlot hs-panel--compact">
                   <div class="hs-panel-banner">The Gunner</div>
                   <img src="../_img/char-hs-star.png" alt="">
                   <div class="hs-panel-label">STARLOT</div>
@@ -193,7 +191,7 @@
               </div>
 
               <div class="col-12 col-md-6 col-lg-3">
-                <a href="sad.html" class="hs-panel hs-panel--sadie" style="height:420px">
+                <a href="sad.html" class="hs-panel hs-panel--sadie hs-panel--compact">
                   <div class="hs-panel-banner">The Maverick</div>
                   <img src="../_img/char-hs-sad.png" alt="">
                   <div class="hs-panel-label">SADIE</div>
@@ -201,20 +199,13 @@
               </div>
 
               <div class="col-12 col-md-6 col-lg-3">
-                <a href="rufus.html" class="hs-panel hs-panel--rufus" style="height:420px">
+                <a href="rufus.html" class="hs-panel hs-panel--rufus hs-panel--compact">
                   <div class="hs-panel-banner">The Blonde Blade</div>
                   <img src="../_img/char-hs-rufus.png" alt="">
                   <div class="hs-panel-label">RUFUS</div>
                 </a>
               </div>
 
-              <!-- <div class="col-6 col-md-4 col-lg-3">
-                <div class="hs-panel hs-panel--cidermayer" style="height:420px">
-                  <div class="hs-panel-banner">The Mech</div>
-                  <img src="../_img/char-hs-cider.png" alt="">
-                  <div class="hs-panel-label">CIDERMAYER</div>
-                </div>
-              </div> -->
 
             </div>
           </div>
@@ -225,19 +216,19 @@
 
   </div>
 
-  <div class="modal fade" id="extraReader" tabindex="-1" aria-hidden="true">
+  <div class="modal fade" id="extraReader" tabindex="-1" aria-labelledby="extraReaderTitle" aria-hidden="true">
     <div class="modal-dialog modal-fullscreen-md-down modal-xl modal-dialog-centered">
       <div class="modal-content hs-readerModal border border-light border-opacity-10">
         <div class="modal-header border-bottom border-light border-opacity-10">
           <div class="d-flex flex-column">
             <div class="text-uppercase small opacity-75 hs-kicker">Hue Shift</div>
-            <div class="fw-bold">Blac</div>
+            <div class="fw-bold" id="extraReaderTitle">Blac</div>
           </div>
           <button type="button" class="btn-close btn-close-white ms-auto" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
 
         <div class="modal-body p-0">
-          <div class="swiper hs-readerSwiper" aria-label="Extras">
+          <div class="swiper hs-readerSwiper" role="region" aria-label="Extras">
             <div class="swiper-wrapper" id="hsExtrasWrapper"></div>
 
             <div class="hs-readerHud">
@@ -267,11 +258,14 @@
         <span class="hs-sub">© Copyright HueShift <span id="year"></span>. All Rights Reserved.</span>
       </div>
     </div>
+
+    <nav class="pt-3 mt-0" aria-label="Footer links" data-footer-links></nav>
   </div>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="../_js/footer-links.js"></script>
 <script src="../_js/global.js"></script>
 <script src="../_js/reader.js"></script>
 </body>

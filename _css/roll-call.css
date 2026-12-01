@@ -1,0 +1,679 @@
+/* ==========================================================
+   Roll Call page
+   Default styles = the finished, static layout. roll-call.js
+   animates from hidden states when motion is allowed.
+   ========================================================== */
+
+html.lenis, html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto !important}
+.lenis.lenis-stopped{overflow:hidden}
+
+.rc-body{background:#05060d !important}
+.rc{overflow-x:clip}
+.rc img{user-select:none;-webkit-user-drag:none}
+
+.rc-kicker{
+  display:inline-block;
+  margin:0 0 .6rem;
+  padding:6px 9px;
+  font-size:.72rem;
+  font-weight:800;
+  letter-spacing:.3em;
+  text-transform:uppercase;
+  color:#ffcd29;
+  background:rgba(0,0,0,.6);
+}
+
+.rc-h2{
+  font-size:clamp(2.4rem,7vw,5.5rem);
+  font-weight:900;
+  line-height:.95;
+  margin:0;
+  letter-spacing:-.01em;
+}
+
+/* ---------- Page progress bar (added by JS) ---------- */
+.rc-progress{
+  position:fixed;
+  left:0;
+  top:0;
+  right:0;
+  height:4px;
+  z-index:1100;
+  transform:scaleX(0);
+  transform-origin:left;
+  background:linear-gradient(90deg,var(--hs-rainbow-red),var(--hs-rainbow-orange),var(--hs-rainbow-gold),var(--hs-rainbow-teal),var(--hs-rainbow-blue),var(--hs-rainbow-violet));
+  pointer-events:none;
+}
+
+/* ---------- Reduced-motion notice ---------- */
+.rc-motion{
+  position:sticky;
+  top:0;
+  z-index:30;
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px 16px;
+  align-items:center;
+  justify-content:center;
+  padding:10px 16px;
+  background:#1a0f3b;
+  border-bottom:1px solid rgba(255,205,41,.4);
+  font-size:.9rem;
+  text-align:center;
+}
+.rc-motion[hidden]{display:none}
+.rc-motion-btn{
+  border:0;
+  border-radius:999px;
+  padding:6px 14px;
+  background:#ffcd29;
+  color:#1a0f3b;
+  font-weight:800;
+  font-size:.8rem;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.rc-motion-btn:focus-visible{outline:var(--hs-focus-ring);outline-offset:2px} /* site focus ring */
+
+/* ==========================================================
+   ACT 1 · INTRO
+   ========================================================== */
+.rc-intro{
+  position:relative;
+  height:100svh;
+  /* reserve the nav bar's height at the bottom so the heroes' feet sit exactly at the fold on landing */
+  padding-bottom:var(--rc-hdr, 100px);
+  min-height:560px;
+  overflow:hidden;
+  isolation:isolate;
+  /* top: logo + title, bottom: the five heroes, so they never overlap */
+  display:grid;
+  grid-template-rows:auto minmax(0,1fr);
+  grid-template-columns:minmax(0,1fr);
+  background:
+    radial-gradient(70% 60% at 50% 100%,rgba(255,205,41,.16),transparent 70%),
+    radial-gradient(60% 50% at 15% 20%,rgba(180,92,255,.18),transparent 70%),
+    radial-gradient(60% 50% at 85% 25%,rgba(47,139,255,.18),transparent 70%),
+    #05060d;
+}
+
+.rc-intro-glow{
+  position:absolute;
+  inset:auto -10% -30% -10%;
+  height:60%;
+  background:conic-gradient(from 180deg at 50% 100%,var(--hs-rainbow-red),var(--hs-rainbow-gold),var(--hs-rainbow-teal),var(--hs-rainbow-blue),var(--hs-rainbow-violet),var(--hs-rainbow-red));
+  filter:blur(80px);
+  opacity:.35;
+  z-index:-1;
+}
+
+.rc-shutters{
+  position:absolute;
+  inset:0;
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  z-index:6;
+  pointer-events:none;
+  visibility:hidden; /* JS shows + animates them */
+}
+.rc-shutters span:nth-child(1){background:var(--hs-rainbow-red)}
+.rc-shutters span:nth-child(2){background:var(--hs-rainbow-orange)}
+.rc-shutters span:nth-child(3){background:var(--hs-rainbow-gold)}
+.rc-shutters span:nth-child(4){background:var(--hs-rainbow-teal)}
+.rc-shutters span:nth-child(5){background:var(--hs-rainbow-blue)}
+.rc-shutters span:nth-child(6){background:var(--hs-rainbow-violet)}
+
+.rc-lineup{
+  grid-row:2;
+  position:relative;
+  z-index:1;
+  min-height:0;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  padding-top:clamp(8px,2vh,20px);
+  pointer-events:none;
+}
+
+/* a standing row: centre hero tallest and in front, neighbours overlap slightly */
+.rc-lineup-img{
+  flex:0 0 auto;
+  height:87%;
+  width:auto;
+  max-width:none;
+  margin-inline:-1.6vw;
+  transform-origin:50% 100%;
+  filter:drop-shadow(0 30px 50px rgba(0,0,0,.7));
+}
+.rc-lineup-img[data-slot="0"]{z-index:1;margin-right:-8.5vw} /* Sadie: mace tucks behind the group */
+.rc-lineup-img[data-slot="1"]{z-index:2}
+.rc-lineup-img[data-slot="2"]{height:100%;z-index:4} /* Llewellyn: the leader stands a little taller */
+.rc-lineup-img[data-slot="3"]{z-index:2}
+.rc-lineup-img[data-slot="4"]{z-index:1;margin-left:-3vw} /* Blac: same height as Sadie */
+
+.rc-intro-copy{
+  grid-row:1;
+  position:relative;
+  z-index:5;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding-top:clamp(12px,2.5vh,28px);
+  text-align:center;
+}
+
+/* compact header so the heroes get most of the first screen */
+.rc-intro .rc-kicker{font-size:.62rem;padding:4px 8px;margin-bottom:.35rem}
+
+.rc-logo{
+  width:clamp(100px,9vw,150px);
+  height:auto;
+  box-shadow:0 14px 40px rgba(0,0,0,.6);
+  margin-bottom:8px;
+}
+
+.rc-intro-title{
+  font-size:clamp(1.6rem,3.8vw,3.2rem);
+  font-weight:900;
+  line-height:.9;
+  margin:0;
+  text-transform:uppercase;
+  letter-spacing:-.01em;
+  overflow:hidden;
+  padding:.05em .1em .1em;
+  text-shadow:0 .05em 0 #000,0 .15em .5em rgba(0,0,0,.7);
+}
+.rc-word{display:inline-block}
+
+.rc-flash{
+  position:absolute;
+  inset:0;
+  background:#fff;
+  opacity:0;
+  z-index:7;
+  pointer-events:none;
+  mix-blend-mode:overlay;
+}
+
+.rc-cue{
+  position:absolute;
+  left:50%;
+  bottom:16px;
+  translate:-50% 0;
+  z-index:8;
+  font-size:.7rem;
+  letter-spacing:.32em;
+  text-transform:uppercase;
+  color:#fff;
+  text-shadow:0 2px 8px #000;
+}
+.rc-cue::after{
+  content:"";
+  display:block;
+  width:1px;
+  height:30px;
+  margin:8px auto 0;
+  background:linear-gradient(#fff,transparent);
+  animation:rc-drip 1.6s ease-in-out 3; /* stops within 5s (WCAG 2.2.2) */
+  transform-origin:top;
+}
+@keyframes rc-drip{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+@media(max-width:767.98px){
+  /* phone: row sized by screen width so all five fit (only weapon tips crop), tighter overlap */
+  .rc-intro{grid-template-rows:auto auto;align-content:end} /* title sits just above the group; no dead gap between them */
+  .rc-lineup{padding-bottom:2vh}
+  .rc-lineup-img{height:min(96vw,52svh);margin-inline:-9vw}
+  .rc-lineup-img[data-slot="0"]{margin-right:-26vw}
+  .rc-lineup-img[data-slot="2"]{height:min(110vw,60svh)}
+  .rc-lineup-img[data-slot="4"]{margin-left:-12vw;z-index:3} /* Blac in front of Rufus's sword */
+  .rc-cue{display:none}
+}
+
+/* ==========================================================
+   ACT 2 · ROLL CALL
+   ========================================================== */
+.rc-hero{
+  --c:#ffcd29;
+  --c2:#222;
+  position:relative;
+  height:100svh;
+  min-height:620px;
+  overflow:hidden;
+  isolation:isolate;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr); /* minmax: wide art can't stretch its column */
+  grid-template-rows:minmax(0,1fr);
+  align-items:center;
+  background:#05060d;
+}
+
+.rc-hero-wash{
+  position:absolute;
+  inset:0;
+  z-index:-3;
+  background:
+    radial-gradient(80% 90% at 30% 60%,var(--c) 0%,color-mix(in srgb,var(--c) 40%,var(--c2)) 38%,var(--c2) 70%,#05060d 100%);
+}
+.rc-hero--flip .rc-hero-wash{
+  background:radial-gradient(80% 90% at 70% 60%,var(--c) 0%,color-mix(in srgb,var(--c) 40%,var(--c2)) 38%,var(--c2) 70%,#05060d 100%);
+}
+
+/* halftone dots — comic texture */
+.rc-hero-dots{
+  position:absolute;
+  inset:0;
+  z-index:-2;
+  background-image:radial-gradient(rgba(0,0,0,.35) 22%,transparent 24%);
+  background-size:14px 14px;
+  -webkit-mask-image:linear-gradient(115deg,#000 0%,transparent 60%);
+  mask-image:linear-gradient(115deg,#000 0%,transparent 60%);
+  mix-blend-mode:multiply;
+}
+.rc-hero--flip .rc-hero-dots{
+  -webkit-mask-image:linear-gradient(245deg,#000 0%,transparent 60%);
+  mask-image:linear-gradient(245deg,#000 0%,transparent 60%);
+}
+
+/* giant outlined name strip behind everything */
+.rc-hero-name{
+  position:absolute;
+  left:0;
+  top:50%;
+  translate:0 -50%;
+  z-index:-1;
+  white-space:nowrap;
+  font-size:clamp(7rem,22vw,22rem);
+  font-weight:900;
+  line-height:1;
+  letter-spacing:-.02em;
+  color:transparent;
+  -webkit-text-stroke:2px rgba(255,255,255,.28);
+  pointer-events:none;
+}
+.rc-hero-name span{display:inline-block}
+
+.rc-hero-art{
+  grid-column:1;
+  grid-row:1;
+  justify-self:center;
+  align-self:end;
+  height:94%;
+  width:max-content; /* width follows the height and the art's own proportions */
+  max-width:none; /* every hero keeps the same height; wide art (Sadie, Blac) runs past its column instead of shrinking */
+  min-height:0;
+  object-fit:contain;
+  object-position:bottom center;
+  filter:drop-shadow(0 30px 60px rgba(0,0,0,.65));
+  transform-origin:50% 100%;
+}
+
+.rc-hero-card{
+  grid-column:2;
+  grid-row:1;
+  max-width:520px;
+  margin:0 clamp(16px,6vw,80px);
+  padding:clamp(20px,3vw,34px);
+  background:rgba(5,6,13,.78);
+  backdrop-filter:blur(6px);
+  border:1px solid rgba(255,255,255,.14);
+  border-left:6px solid var(--c);
+  box-shadow:0 30px 80px rgba(0,0,0,.55);
+}
+
+.rc-hero--flip .rc-hero-art{grid-column:2}
+/* Art whose figure sits off-centre (Sadie) sets --art-shift inline, in % of the art's width.
+   The translate places it in the static layout; roll-call.js also reads --art-shift for the animation. */
+.rc-hero-art--shift{translate:calc(var(--art-shift) * 1%) 0}
+.rc-hero--flip .rc-hero-card{grid-column:1;justify-self:end;border-left:1px solid rgba(255,255,255,.14);border-right:6px solid var(--c)}
+
+.rc-num{
+  display:block;
+  font-size:.75rem;
+  font-weight:800;
+  letter-spacing:.3em;
+  opacity:.6;
+  margin-bottom:10px;
+}
+.rc-role{
+  margin:0;
+  font-size:.8rem;
+  font-weight:800;
+  letter-spacing:.3em;
+  text-transform:uppercase;
+  color:var(--c);
+}
+.rc-name{
+  margin:4px 0 16px;
+  font-size:clamp(2.8rem,6vw,5rem);
+  font-weight:900;
+  line-height:.9;
+  text-transform:uppercase;
+  text-shadow:0 .06em 0 var(--c2);
+}
+.rc-stats{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin:0 0 16px;
+}
+.rc-stats div{padding:10px 12px;background:rgba(255,255,255,.06);border-top:2px solid var(--c)}
+.rc-stats dt{font-size:.65rem;letter-spacing:.25em;text-transform:uppercase;opacity:.6;font-weight:700}
+.rc-stats dd{margin:2px 0 0;font-weight:800;font-size:.92rem;text-transform:uppercase;letter-spacing:.04em}
+.rc-bio{margin:0 0 18px;line-height:1.55} /* opacity + width from .hs-blurb */
+.rc-link{
+  display:inline-block;
+  padding:10px 18px;
+  border-radius:999px;
+  background:var(--c);
+  color:#05060d;
+  font-weight:800;
+  font-size:.8rem;
+  letter-spacing:.08em; /* matches .hs-promoBanner-cta pill */
+  text-transform:uppercase;
+  text-decoration:none;
+  transition:background-color .2s ease,color .2s ease;
+}
+.rc-link:hover,.rc-link:focus-visible{background:#fff;color:#05060d}
+.rc-link:focus-visible{outline:var(--hs-focus-ring);outline-offset:2px} /* site focus ring; the offset gap keeps it visible on the gold pill */
+
+@media(max-width:767.98px){
+  .rc-hero{grid-template-columns:minmax(0,1fr);align-items:end;min-height:680px} /* minmax: wide art must not stretch the column and push the card off-screen */
+  .rc-hero-art,
+  .rc-hero--flip .rc-hero-art{grid-column:1;height:80%;opacity:.95} /* wide art (weapons) runs off the edges instead of shrinking (max-width:none above) */
+  .rc-hero-card,
+  .rc-hero--flip .rc-hero-card{grid-column:1;justify-self:stretch;margin:0 16px 80px;align-self:end} /* 80px bottom: clears the fixed music and back-to-top buttons (20px + 44px + gap) while the scene is pinned */
+  .rc-bio{display:none}
+}
+
+/* ==========================================================
+   ACT 3 · HANGAR
+   ========================================================== */
+.rc-hangar{
+  position:relative;
+  height:100svh;
+  min-height:620px;
+  overflow:hidden;
+  background:radial-gradient(60% 60% at 50% 50%,#0c1230,#03040a 75%);
+  perspective:1100px;
+}
+
+.rc-stars{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  display:block;
+}
+
+.rc-hangar-head{
+  position:absolute;
+  top:clamp(20px,5vh,56px);
+  left:0;
+  right:0;
+  z-index:3;
+  text-align:center;
+  pointer-events:none;
+}
+
+/* static layout: a wrapping grid of mechs */
+.rc-fly{
+  position:relative;
+  z-index:2;
+  height:100%;
+  display:flex;
+  flex-wrap:wrap;
+  align-content:center;
+  justify-content:center;
+  gap:12px;
+  padding:150px 16px 24px;
+  transform-style:preserve-3d;
+}
+.rc-mech{margin:0;width:min(22vw,200px);text-align:center}
+.rc-mech img{display:block;width:100%;height:auto;filter:drop-shadow(0 0 30px color-mix(in srgb,var(--c) 55%,transparent))}
+.rc-mech figcaption{
+  margin-top:8px;
+  white-space:nowrap;
+  font-weight:900;
+  font-size:.95rem;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+}
+.rc-mech figcaption span{
+  display:block;
+  font-size:.6rem;
+  letter-spacing:.3em;
+  color:color-mix(in srgb,var(--c) 75%,#fff); /* lifted for 4.5:1 on the dark hangar */
+}
+
+/* static layout: grow with the grid instead of clipping it */
+html:not(.rc-anim) .rc-hangar{height:auto;min-height:max(620px,100svh)}
+html:not(.rc-anim) .rc-fly{min-height:inherit}
+@media(max-width:767.98px){
+  /* two per row so the long names don't overlap */
+  html:not(.rc-anim) .rc-mech{width:calc(50% - 6px);max-width:200px}
+  html:not(.rc-anim) .rc-mech figcaption{font-size:.85rem;letter-spacing:.12em}
+}
+
+/* animated layout: mechs stacked in 3D at centre, flown in by JS */
+.rc-anim .rc-fly{display:block;padding:0}
+.rc-anim .rc-mech{
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:auto;
+  height:min(56svh,560px);
+}
+.rc-anim .rc-mech img{height:100%;width:auto;max-width:88vw;object-fit:contain;margin:0 auto}
+.rc-anim .rc-mech figcaption{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap} /* visually replaced by the big title; still read by screen readers */
+
+/* mech name title: built by JS, one per mech, animated with its mech */
+.rc-mech-hud{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:clamp(20px,6vh,64px);
+  height:clamp(90px,15vh,150px);
+  z-index:4;
+  pointer-events:none;
+}
+.rc-hud-item{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-end;
+  text-align:center;
+}
+.rc-hud-class{
+  font-size:.75rem;
+  font-weight:800;
+  letter-spacing:.4em;
+  text-transform:uppercase;
+  color:color-mix(in srgb,var(--c) 75%,#fff); /* lifted for 4.5:1; glow keeps the mech colour */
+  text-shadow:0 0 18px var(--c);
+}
+.rc-hud-name{
+  display:block;
+  padding:.04em .1em .08em;
+  font-size:clamp(2.2rem,8vw,6.5rem);
+  font-weight:900;
+  line-height:1;
+  letter-spacing:.02em;
+  text-transform:uppercase;
+  white-space:nowrap;
+  text-shadow:0 .05em 0 #000,0 0 .4em color-mix(in srgb,var(--c) 60%,transparent);
+}
+.rc-hud-name span{display:inline-block}
+
+/* ==========================================================
+   ACT 4 · EXTENDED CAST
+   ========================================================== */
+.rc-crew{
+  padding:clamp(40px,6vw,80px) 0 clamp(20px,3vw,40px);
+  background:linear-gradient(180deg,#03040a,#0a0f24 40%,#05060d);
+  overflow:hidden;
+}
+.rc-crew .rc-h2{margin-bottom:clamp(30px,5vw,60px)}
+.rc-crew .rc-kicker{margin-left:-9px} /* text lines up with the heading; box hangs into the gutter */
+
+/* z-index: sits above the rows' transparent headroom so the switch is clickable */
+.rc-crew-head{position:relative;z-index:2;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px}
+
+/* Auto-scroll on/off switch (shown only when JS animates the rows) */
+.rc-pause{
+  display:none;
+  align-items:center;
+  gap:12px;
+  margin-bottom:clamp(30px,5vw,60px);
+  padding:6px 6px 6px 16px;
+  border:1px solid rgba(255,255,255,.25);
+  border-radius:999px;
+  background:rgba(0,0,0,.35);
+  color:#f2f2f2;
+  font-weight:800;
+  font-size:.75rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  cursor:pointer;
+}
+.rc-anim .rc-pause{display:inline-flex}
+.rc-pause:hover{border-color:rgba(255,255,255,.6)}
+.rc-pause:focus-visible{outline:var(--hs-focus-ring);outline-offset:2px} /* site focus ring, as .hs-tabBar-btn */
+
+.rc-pause-track{
+  position:relative;
+  width:46px;
+  height:26px;
+  border-radius:999px;
+  background:rgba(255,255,255,.18);
+  transition:background-color .25s ease;
+}
+.rc-pause-thumb{
+  position:absolute;
+  top:3px;
+  left:3px;
+  width:20px;
+  height:20px;
+  border-radius:50%;
+  background:#f2f2f2;
+  box-shadow:0 2px 6px rgba(0,0,0,.4);
+  transition:transform .25s cubic-bezier(.2,.8,.2,1);
+}
+.rc-pause[aria-checked="true"] .rc-pause-track{background:#ffcd29}
+.rc-pause[aria-checked="true"] .rc-pause-thumb{transform:translateX(20px);background:#1a0f3b}
+
+/* tall top padding = headroom for the art popping out of its card on hover */
+.rc-marquee{overflow:hidden;padding:130px 0 16px;margin-top:-100px}
+.rc-marquee-track{
+  display:flex;
+  gap:clamp(14px,2vw,26px);
+  width:max-content;
+  padding-inline:16px;
+  will-change:transform;
+}
+
+.rc-crewcard{
+  --c:#ffcd29;
+  position:relative;
+  flex:0 0 auto;
+  width:clamp(170px,20vw,250px);
+  height:clamp(230px,27vw,330px);
+  margin:0;
+  border-radius:16px; /* site card radius (.hs-promoBanner, .hs-tabBar-btn) */
+  background:
+    radial-gradient(90% 70% at 50% 100%,color-mix(in srgb,var(--c) 70%,transparent),transparent 72%),
+    linear-gradient(160deg,#151b38,#0a0d1d);
+  border:1px solid rgba(255,255,255,.14);
+  box-shadow:0 18px 45px rgba(0,0,0,.45); /* as .hs-promoBanner */
+  transition:filter .5s ease,transform .4s cubic-bezier(.2,.8,.2,1);
+}
+.rc-crewcard--wide{width:clamp(300px,36vw,460px)}
+
+/* art is taller than the card so it pops out of the top */
+.rc-crewcard img{
+  position:absolute;
+  left:50%;
+  bottom:0;
+  height:118%;
+  width:auto;
+  max-width:120%;
+  object-fit:contain;
+  object-position:bottom center;
+  translate:-50% 0;
+  transform-origin:50% 100%;
+  transition:transform .45s cubic-bezier(.2,.8,.2,1);
+  filter:drop-shadow(0 14px 22px rgba(0,0,0,.55));
+  -webkit-mask-image:linear-gradient(to top,transparent 0,#000 12%);
+  mask-image:linear-gradient(to top,transparent 0,#000 12%);
+}
+.rc-crewcard--wide img{height:92%;max-width:110%}
+
+.rc-crewcard figcaption{
+  position:absolute;
+  left:12px;
+  bottom:12px;
+  padding:5px 10px;
+  background:#000;
+  font-weight:900;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  font-size:.8rem;
+  box-shadow:inset 0 -3px 0 var(--c);
+}
+
+.rc-crewcard:hover{transform:translateY(-6px)}
+.rc-crewcard:hover img{transform:scale(1.08)}
+
+/* ==========================================================
+   ACT 5 · FINALE
+   ========================================================== */
+.rc-finale{
+  position:relative;
+  padding:clamp(70px,9vw,130px) 0 clamp(50px,6vw,80px);
+  overflow:hidden;
+  text-align:center;
+  background:
+    radial-gradient(60% 50% at 50% 30%,rgba(255,59,78,.25),transparent 70%),
+    #05060d;
+}
+
+.rc-leap{
+  position:absolute;
+  top:2%;
+  right:-3%;
+  width:min(38vw,480px);
+  height:auto;
+  z-index:0;
+  opacity:.9;
+  filter:drop-shadow(0 30px 50px rgba(0,0,0,.7));
+  pointer-events:none;
+}
+
+.rc-finale .container{z-index:1}
+
+.rc-finale-title{
+  font-size:clamp(2.6rem,8vw,6.5rem);
+  font-weight:900;
+  line-height:.95;
+  margin:0 auto 14px;
+  max-width:14ch;
+  text-shadow:0 .05em 0 #000,0 .2em .6em rgba(0,0,0,.6);
+}
+.rc-finale-title .rc-char{display:inline-block}
+.rc-finale-sub{font-size:1.1rem;margin-bottom:28px} /* opacity from .hs-blurb */
+
+.rc-finale [data-promo-banner]{text-align:left;max-width:1000px;margin:0 auto}
+
+@media(max-width:767.98px){
+  .rc-leap{width:70vw;right:-10%;opacity:.45}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .rc-cue::after{animation:none}
+}
+
+/* Theme music button: shared, see _css/theme-music.css */
+

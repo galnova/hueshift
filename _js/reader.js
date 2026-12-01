@@ -78,19 +78,32 @@
     return `https://www.youtube.com/embed/${encodeURIComponent(id)}?rel=0&modestbranding=1&playsinline=1`;
   };
 
+  // Text that names a tile: its thumbnail alt, else its visible caption,
+  // else its aria-label. Gallery thumbnails use alt="" (the caption already
+  // names the button), so the caption becomes the full-size image's alt.
+  const tileName = (btn) => {
+    const img = btn.querySelector("img");
+    const cap = btn.querySelector(".hs-pageNum");
+    return (
+      (img && img.getAttribute("alt")) ||
+      (cap && cap.textContent.trim()) ||
+      btn.getAttribute("aria-label") ||
+      ""
+    );
+  };
+
   const buildSlideHtml = (btn, fallbackLabel) => {
     const type = (btn.getAttribute("data-type") || "image").toLowerCase();
 
     if (type === "youtube") {
       const vidRaw = btn.getAttribute("data-video") || "";
-      const title = btn.getAttribute("aria-label") || "YouTube video";
+      const title = tileName(btn) || "YouTube video";
       const dataSrc = normalizeYouTubeEmbedSrc(vidRaw);
 
       return (
         `<div class="hs-pageFrame">` +
         `<div class="ratio ratio-16x9 w-100">` +
         `<iframe data-yt="1" ` +
-        `class="nuke" ` +
         `width="100%" height="305" ` +
         `data-src="${escHtml(dataSrc)}" ` +
         `src="" ` +
@@ -105,7 +118,7 @@
 
     const thumbImg = btn.querySelector("img");
     const fullSrc = btn.getAttribute("data-full") || (thumbImg ? thumbImg.getAttribute("src") : "");
-    const alt = thumbImg ? (thumbImg.getAttribute("alt") || fallbackLabel) : fallbackLabel;
+    const alt = tileName(btn) || fallbackLabel;
 
     return (
       `<div class="hs-pageFrame">` +
@@ -135,11 +148,44 @@
     const zoomBtn = modalEl.querySelector(".hs-readerZoom");
     const pagEl = modalEl.querySelector(".hs-readerPagination");
     const hudEl = modalEl.querySelector(".hs-readerHud");
+    const readerEl = modalEl.querySelector(".hs-readerModal");
 
+    // One polite status message per slide change ("Page 4 of 28"). It sits
+    // outside the HUD so it still speaks when the HUD is hidden for videos.
+    const liveEl = document.createElement("div");
+    liveEl.className = "visually-hidden";
+    liveEl.setAttribute("aria-live", "polite");
+    liveEl.setAttribute("aria-atomic", "true");
+    (readerEl || modalEl).appendChild(liveEl);
+
+    const announce = () => {
+      if (!swiper) return;
+      const total = swiper.slides.length;
+      const slide = swiper.slides[swiper.activeIndex];
+      if (!slide) return;
+      const kind = slide.dataset.kind || label;
+      const name = slide.dataset.name || "";
+      liveEl.textContent = `${kind} ${swiper.activeIndex + 1} of ${total}${name ? ": " + name : ""}`;
+    };
+
+    // Keep off-screen slides out of the tab order and the reading order
+    // (YouTube iframes are focusable even without a src).
+    const syncSlideVisibility = () => {
+      if (!swiper) return;
+      swiper.slides.forEach((sl, i) => {
+        const hidden = i !== swiper.activeIndex;
+        sl.inert = hidden;
+        if (hidden) sl.setAttribute("aria-hidden", "true");
+        else sl.removeAttribute("aria-hidden");
+      });
+    };
+
+    // Hide the HUD while a video slide is active, using the shared
+    // .hs-readerModal.hs-hideHud rule in global.css.
     const updateHudVisibility = () => {
-      if (!hudEl) return;
+      if (!hudEl || !readerEl) return;
       const active = wrapper.querySelector(".swiper-slide-active iframe[data-yt='1']");
-      hudEl.style.display = active ? "none" : "";
+      readerEl.classList.toggle("hs-hideHud", !!active);
     };
 
     const ZOOM_SCALE = 2.5;
@@ -174,22 +220,29 @@
       panX = 0; panY = 0;
       modalEl.classList.remove("hs-readerZoomed");
       updateZoomBtn(false);
-      if (swiper) swiper.allowTouchMove = true;
+      if (swiper) {
+        swiper.allowTouchMove = true;
+        if (swiper.keyboard) swiper.keyboard.enable();
+      }
       wrapper.querySelectorAll(".hs-pageImg").forEach(img => { img.style.transform = ""; });
     };
 
     const toggleZoom = () => {
       if (isZoomed) { resetZoom(); return; }
+      const img = getActiveImg();
+      if (!img) return; // nothing to zoom on a video slide
       isZoomed = true;
       panX = 0; panY = 0;
       modalEl.classList.add("hs-readerZoomed");
       updateZoomBtn(true);
-      if (swiper) swiper.allowTouchMove = false;
-      const img = getActiveImg();
-      if (img) {
+      if (swiper) {
+        swiper.allowTouchMove = false;
+        // While zoomed, arrow keys pan the page instead of changing slides.
+        if (swiper.keyboard) swiper.keyboard.disable();
+      }
+      {
         const frame = img.closest(".hs-pageFrame");
         if (frame) {
-          const fr = frame.getBoundingClientRect();
           const ir = img.getBoundingClientRect();
           maxPanX = Math.max(0, (ir.width  * (ZOOM_SCALE - 1)) / 2 / ZOOM_SCALE);
           maxPanY = Math.max(0, (ir.height * (ZOOM_SCALE - 1)) / 2 / ZOOM_SCALE);
@@ -201,6 +254,7 @@
     let swiper = null;
     let currentKey = null;
     let pendingIndex = 0;
+    let lastTrigger = null;
 
     const ensureSwiper = () => {
       if (swiper) return swiper;
@@ -222,8 +276,19 @@
         navigation: { nextEl: nextBtn, prevEl: prevBtn }
       });
 
+      // Swiper's a11y module makes the wrapper a polite live region, but slide
+      // changes are transforms, not DOM changes; liveEl does the announcing.
+      if (swiper.wrapperEl) swiper.wrapperEl.setAttribute("aria-live", "off");
+      syncSlideVisibility();
+
       swiper.on("slideChange", () => {
         resetZoom();
+        syncSlideVisibility();
+        // Swiper disables Prev/Next at the ends: move focus to the other button instead of dropping to <body>
+        const ae = document.activeElement;
+        if (nextBtn && nextBtn.disabled && (ae === nextBtn || ae === document.body)) { if (prevBtn) prevBtn.focus(); }
+        else if (prevBtn && prevBtn.disabled && (ae === prevBtn || ae === document.body)) { if (nextBtn) nextBtn.focus(); }
+        announce();
         stopYouTubeIframes(wrapper);
         const active = wrapper.querySelector(".swiper-slide-active iframe[data-yt='1']");
         if (active) {
@@ -255,6 +320,10 @@
       tilesForModal.forEach((btn) => {
         const slide = document.createElement("div");
         slide.className = "swiper-slide";
+        const isVideo = (btn.getAttribute("data-type") || "").toLowerCase() === "youtube";
+        slide.dataset.kind = isVideo ? "Video" : label;
+        // Page slides already say "Page N of M"; gallery slides add the title.
+        if (label !== "Page") slide.dataset.name = tileName(btn);
         slide.innerHTML = buildSlideHtml(btn, label);
         wrapper.appendChild(slide);
       });
@@ -296,6 +365,7 @@
       if (!tilesForModal.length) return;
 
       pendingIndex = Math.max(0, tilesForModal.indexOf(trigger));
+      lastTrigger = trigger;
 
       if (currentKey !== key) {
         rebuildSlides(tilesForModal);
@@ -344,12 +414,20 @@
         }
 
         updateHudVisibility();
+        syncSlideVisibility();
+        announce();
       });
     });
 
     modalEl.addEventListener("hidden.bs.modal", () => {
       stopYouTubeIframes(wrapper);
       resetZoom();
+      liveEl.textContent = "";
+      // Return focus to the tile that opened the reader.
+      const ae = document.activeElement;
+      if (lastTrigger && lastTrigger.isConnected && (!ae || ae === document.body || modalEl.contains(ae))) {
+        lastTrigger.focus();
+      }
       if (!swiper) return;
       swiper.slideTo(0, 0);
       updateHudVisibility();
@@ -363,9 +441,22 @@
       if (e.target.closest(".hs-pageImg")) toggleZoom();
     });
 
+    const PAN_STEP = 40; // screen px per arrow press
+    const panKeys = { ArrowLeft: [1, 0], ArrowRight: [-1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] };
+
     modalEl.addEventListener("keydown", (e) => {
-      if ((e.key === "z" || e.key === "Z") && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key === "z" || e.key === "Z") {
         toggleZoom();
+        return;
+      }
+      // Keyboard pan while zoomed (mirrors mouse/touch drag).
+      if (isZoomed && panKeys[e.key]) {
+        const [dx, dy] = panKeys[e.key];
+        panX = clamp(panX + (dx * PAN_STEP) / ZOOM_SCALE, -maxPanX, maxPanX);
+        panY = clamp(panY + (dy * PAN_STEP) / ZOOM_SCALE, -maxPanY, maxPanY);
+        applyTransform();
+        e.preventDefault();
       }
     });
 
