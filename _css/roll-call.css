@@ -416,6 +416,9 @@ html.lenis, html.lenis body{height:auto}
   text-align:center;
   pointer-events:none;
 }
+/* smaller heading here than the other acts, so the mechs get the screen */
+.rc-hangar-head .rc-kicker{font-size:.62rem}
+.rc-hangar-head .rc-h2{font-size:clamp(1.6rem,3.6vw,2.8rem)}
 
 /* static layout: a wrapping grid of mechs */
 .rc-fly{
@@ -427,10 +430,10 @@ html.lenis, html.lenis body{height:auto}
   align-content:center;
   justify-content:center;
   gap:12px;
-  padding:150px 16px 24px;
+  padding:160px 16px 24px; /* clears the absolute heading */
   transform-style:preserve-3d;
 }
-.rc-mech{margin:0;width:min(22vw,200px);text-align:center}
+.rc-mech{margin:0;width:min(23vw,280px);text-align:center}
 .rc-mech img{display:block;width:100%;height:auto;filter:drop-shadow(0 0 30px color-mix(in srgb,var(--c) 55%,transparent))}
 .rc-mech figcaption{
   margin-top:8px;
@@ -452,7 +455,7 @@ html:not(.rc-anim) .rc-hangar{height:auto;min-height:max(620px,100svh)}
 html:not(.rc-anim) .rc-fly{min-height:inherit}
 @media(max-width:767.98px){
   /* two per row so the long names don't overlap */
-  html:not(.rc-anim) .rc-mech{width:calc(50% - 6px);max-width:200px}
+  html:not(.rc-anim) .rc-mech{width:calc(50% - 6px);max-width:280px}
   html:not(.rc-anim) .rc-mech figcaption{font-size:.85rem;letter-spacing:.12em}
 }
 
@@ -461,9 +464,9 @@ html:not(.rc-anim) .rc-fly{min-height:inherit}
 .rc-anim .rc-mech{
   position:absolute;
   left:50%;
-  top:50%;
+  top:52%; /* a touch low: clears the heading above */
   width:auto;
-  height:min(56svh,560px);
+  height:min(72svh,780px);
 }
 .rc-anim .rc-mech img{height:100%;width:auto;max-width:88vw;object-fit:contain;margin:0 auto}
 .rc-anim .rc-mech figcaption{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap} /* visually replaced by the big title; still read by screen readers */
@@ -473,8 +476,8 @@ html:not(.rc-anim) .rc-fly{min-height:inherit}
   position:absolute;
   left:0;
   right:0;
-  bottom:clamp(20px,6vh,64px);
-  height:clamp(90px,15vh,150px);
+  bottom:clamp(14px,4vh,40px);
+  height:clamp(60px,10vh,100px);
   z-index:4;
   pointer-events:none;
 }
@@ -488,7 +491,7 @@ html:not(.rc-anim) .rc-fly{min-height:inherit}
   text-align:center;
 }
 .rc-hud-class{
-  font-size:.75rem;
+  font-size:.62rem;
   font-weight:800;
   letter-spacing:.4em;
   text-transform:uppercase;
@@ -498,7 +501,7 @@ html:not(.rc-anim) .rc-fly{min-height:inherit}
 .rc-hud-name{
   display:block;
   padding:.04em .1em .08em;
-  font-size:clamp(2.2rem,8vw,6.5rem);
+  font-size:clamp(1.5rem,4.5vw,3.6rem);
   font-weight:900;
   line-height:1;
   letter-spacing:.02em;
