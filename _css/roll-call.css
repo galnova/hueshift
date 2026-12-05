@@ -312,9 +312,11 @@ html.lenis, html.lenis body{height:auto}
 .rc-hero-card{
   grid-column:2;
   grid-row:1;
+  width:calc(100% - 2 * clamp(16px,6vw,80px)); /* definite width, needed by container-type */
   max-width:520px;
   margin:0 clamp(16px,6vw,80px);
   padding:clamp(20px,3vw,34px);
+  container-type:inline-size; /* lets the name size itself to the card */
   background:rgba(5,6,13,.78);
   backdrop-filter:blur(6px);
   border:1px solid rgba(255,255,255,.14);
@@ -346,7 +348,7 @@ html.lenis, html.lenis body{height:auto}
 }
 .rc-name{
   margin:4px 0 16px;
-  font-size:clamp(2.8rem,6vw,5rem);
+  font-size:min(clamp(2.8rem,6vw,5rem),16cqi); /* 16cqi: the longest name (LLEWELLYN) still fits inside the card */
   font-weight:900;
   line-height:.9;
   text-transform:uppercase;
@@ -383,7 +385,7 @@ html.lenis, html.lenis body{height:auto}
   .rc-hero-art,
   .rc-hero--flip .rc-hero-art{grid-column:1;height:80%;opacity:.95} /* wide art (weapons) runs off the edges instead of shrinking (max-width:none above) */
   .rc-hero-card,
-  .rc-hero--flip .rc-hero-card{grid-column:1;justify-self:stretch;margin:0 16px 80px;align-self:end} /* 80px bottom: clears the fixed music and back-to-top buttons (20px + 44px + gap) while the scene is pinned */
+  .rc-hero--flip .rc-hero-card{grid-column:1;justify-self:stretch;width:auto;margin:0 16px 80px;align-self:end} /* 80px bottom: clears the fixed music and back-to-top buttons (20px + 44px + gap) while the scene is pinned */
   .rc-bio{display:none}
 }
 
@@ -391,6 +393,7 @@ html.lenis, html.lenis body{height:auto}
    ACT 3 · HANGAR
    ========================================================== */
 .rc-hangar{
+  --rc-mech-h:min(72svh,780px); /* flying mech height; the tall-screen rules place the text around it */
   position:relative;
   height:100svh;
   min-height:620px;
@@ -466,7 +469,7 @@ html:not(.rc-anim) .rc-fly{min-height:inherit}
   left:50%;
   top:52%; /* a touch low: clears the heading above */
   width:auto;
-  height:min(72svh,780px);
+  height:var(--rc-mech-h);
 }
 .rc-anim .rc-mech img{height:100%;width:auto;max-width:88vw;object-fit:contain;margin:0 auto}
 .rc-anim .rc-mech figcaption{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap} /* visually replaced by the big title; still read by screen readers */
@@ -680,3 +683,26 @@ html:not(.rc-anim) .rc-fly{min-height:inherit}
 
 /* Theme music button: shared, see _css/theme-music.css */
 
+
+/* ==========================================================
+   TALL SCREENS (vertical monitors, portrait tablets)
+   The scenes are pinned while scrolling, so they stay full height; instead their art is
+   sized by the screen's width (matching a 16:10 desktop) and centred with its text,
+   so nothing grows wider than the screen.
+   ========================================================== */
+@media(min-width:768px) and (orientation:portrait){
+  /* intro: title and group centred together */
+  .rc-intro{grid-template-rows:auto auto;align-content:center}
+  .rc-logo{width:24vw} /* bigger logo and title on tall screens */
+  .rc-intro-title{font-size:7vw}
+  .rc-intro .rc-kicker{font-size:.8rem}
+  .rc-lineup{height:50vw} /* as big as fits: weapon tips reach the screen edges */
+
+  /* character scenes: art and card centred side by side */
+  .rc-hero-art{height:92vw;align-self:center}
+
+  /* hangar: bigger mechs (sized by width, like the art above), heading just above and name just below */
+  .rc-hangar{--rc-mech-h:min(64svh,72vw)}
+  .rc-anim .rc-hangar-head{top:auto;bottom:calc(48% + var(--rc-mech-h) / 2 + 16px)}
+  .rc-anim .rc-mech-hud{bottom:auto;top:calc(52% + var(--rc-mech-h) / 2 + 12px)}
+}

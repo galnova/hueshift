@@ -311,6 +311,14 @@
     padding-bottom:clamp(24px,calc(var(--hm-hdr,96px) - (100svh - var(--hm-cap))),var(--hm-hdr,96px));
   }
 }
+/* Screens taller than wide: keep the full-height hero, size the group by the screen's width
+   (as big as fits, weapon tips near the edges) and centre it with the title, as on Roll Call.
+   Everything in the row is in vw, so the group keeps its shape at any portrait width. */
+@media(min-width:768px) and (orientation:portrait){
+  .hm-hero{height:100svh;padding-bottom:var(--hm-hdr,96px);grid-template-rows:auto auto;align-content:center}
+  .hm-lineup{height:50vw}
+  .hm-logo{width:24vw} /* bigger logo on tall screens */
+}
 
 /* ---------- phones ---------- */
 @media(max-width:767.98px){
