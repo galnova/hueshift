@@ -298,6 +298,20 @@
   margin-bottom:8px;
 }
 
+/* ---------- tall screens (vertical monitors, portrait tablets) ----------
+   The lineup's size follows the hero's height, so on a screen taller than it is wide
+   the five would grow wider than the screen. Cap the hero at a 16:10 shape, so the group keeps
+   its desktop proportions (its overlaps are set in vw and only hold together at that shape).
+   When capped, the hero no longer ends at the fold, so the space kept under the feet for the
+   nav bar shrinks to match (never below 24px). */
+@media(min-width:768px){
+  .hm-hero{
+    --hm-cap:62.5vw;
+    height:min(100svh,var(--hm-cap));
+    padding-bottom:clamp(24px,calc(var(--hm-hdr,96px) - (100svh - var(--hm-cap))),var(--hm-hdr,96px));
+  }
+}
+
 /* ---------- phones ---------- */
 @media(max-width:767.98px){
   .hm-hero{grid-template-rows:auto auto;align-content:end;min-height:640px}
