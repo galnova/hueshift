@@ -42,13 +42,16 @@
 @keyframes hs-eq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
 
 /* YouTube player card: opens above the button while the song plays.
-   YouTube's terms need the player visible and at least 200×200, hence the min-height. */
+   YouTube's terms need the player visible and at least 200×200. The card is sized so a 16:9 player
+   at 200px tall (356px wide) fits inside it: 356 + 2×8px padding + 2×1px border = 374px. */
 .hs-music-card{
+  display: none;
   position:fixed;
   left:20px;
   bottom:76px; /* 20px + 44px button + 12px gap */
   z-index:1000;
-  width:min(356px,calc(100vw - 40px));
+  --hs-music-w:min(374px,calc(100vw - 40px));
+  width:var(--hs-music-w);
   padding:8px;
   border:1px solid rgba(255,205,41,.6);
   border-radius:12px;
@@ -73,7 +76,9 @@
 }
 .hs-music-close:hover{background:rgba(255,255,255,.12)}
 .hs-music-close:focus-visible{outline:var(--hs-focus-ring);outline-offset:2px}
-.hs-music-frame{aspect-ratio:16/9;min-height:200px;border-radius:8px;overflow:hidden;background:#000}
+/* Full card width, 16:9 tall but never under 200px. (aspect-ratio + min-height would widen the
+   frame past the card instead, which is what pushed the video out the right side.) */
+.hs-music-frame{width:100%;height:max(200px,calc((var(--hs-music-w) - 18px) * 9 / 16));border-radius:8px;overflow:hidden;background:#000}
 .hs-music-frame[hidden]{display:none}
 .hs-music-frame iframe{display:block;width:100%;height:100%;border:0}
 .hs-music-fallback{margin:4px;font-size:.85rem}
