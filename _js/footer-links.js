@@ -6,8 +6,9 @@
       id: "footer-prints",
       title: "Support Me",
       links: [
-        { label: "Hue Shift Book - Print", href: "https://svc.lulu.com/?items=b6ca61cd-b8cd-4258-b7b1-eba754d1d917" },
-        { label: "Hue Shift Book - Digital", href: "https://www.patreon.com/greyvoth/posts/hue-shift-one-26-162609979?source=storefront" },
+        // Print: add the Ultimate Edition here when it's out, e.g.
+        // { label: "Hue Shift and Beyond - Print", href: "https://..." },
+        { label: "Hue Shift Book - Digital Download", href: "https://www.patreon.com/greyvoth/posts/hue-shift-one-26-162609979?source=storefront" },
         { label: "Hue Shift Prints", href: "https://www.teepublic.com/user/greyvoth" },
         // { label: "My PayPal", href: "https://www.paypal.me/greyvoth" },
         { label: "Patreon", href: "https://www.patreon.com/greyvoth" },

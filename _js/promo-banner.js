@@ -6,28 +6,59 @@
 //     <div data-promo-banner="ch1"></div>   or   data-promo-banner="ch1 ch2"
 // - In each book's `links`, the first link is the main (yellow) button;
 //   any others are outlined secondary buttons.
+// - Formats: only the Ultimate Edition is sold in print; the Standard Edition and Chapter One are digital only.
 (() => {
   const BOOKS = [
-    {
-      id: "ch1",
-      kicker: "Now in Print & Digital",
-      title: "Hue Shift — Chapter One: Atrocities",
-      sub: "Own the full chapter and support the series.",
+
+  {
+      id: "artbook-ultimate",
+      kicker: "Art Book + Comic",
+      title: "Hue Shift and Beyond: Ultimate Edition",
+      sub: "The Character Art of Hue Shift + Hue Shift (Chapter One: Atrocities)",
       links: [
         {
           store: "print",
-          label: "Printed Book",
-          href: "https://svc.lulu.com/?items=b6ca61cd-b8cd-4258-b7b1-eba754d1d917",
-          ariaDetail: "Hue Shift Chapter One: Atrocities, on Lulu",
+          label: "Print Edition",
+          href: "https://www.lulu.com/shop/keith-jeter/hue-shift-and-beyond-ultimate-edition/paperback/product-q6mkkgm.html",
+          ariaDetail: "Hue Shift and Beyond: Ultimate Edition, on Lulu",
         },
         {
           store: "digital",
-          label: "Digital Book",
+          label: "Digital Download",
+          href: "https://www.patreon.com/greyvoth/posts/hue-shift-and-178239481",
+          ariaDetail: "Hue Shift and Beyond: Ultimate Edition, on Patreon",
+        },
+      ],
+    },
+    {
+      id: "artbook",
+      kicker: "Art Book",
+      title: "Hue Shift and Beyond: Standard Edition",
+      sub: "The Character Art of Hue Shift - Hue Shift (Chapter One: Atrocities)",
+      links: [
+        {
+          store: "digital",
+          label: "Digital Download",
+          href: "https://www.patreon.com/greyvoth/posts/hue-shift-and-178240589",
+          ariaDetail: "Hue Shift and Beyond: Standard Edition, on Patreon",
+        },
+      ],
+    },
+    {
+      id: "ch1",
+      kicker: "The 28 Page Comic",
+      title: "Hue Shift - Chapter One: Atrocities",
+      sub: "The full first chapter of the Hue Shift story",
+      links: [
+        {
+          store: "digital",
+          label: "Digital Download",
           href: "https://www.patreon.com/greyvoth/posts/hue-shift-one-26-162609979?source=storefront",
           ariaDetail: "Hue Shift Chapter One: Atrocities, on Patreon",
         },
       ],
     },
+
     // Next book — copy the block above, give it a new id, and fill it in:
     // {
     //   id: "ch2",
@@ -35,12 +66,11 @@
     //   title: "Hue Shift — Chapter Two: ...",
     //   sub: "...",
     //   links: [
-    //     { store: "print", label: "Printed Book", href: "https://...", ariaDetail: "Hue Shift Chapter Two, on Lulu" },
-    //     { store: "digital", label: "Digital Book", href: "https://...", ariaDetail: "Hue Shift Chapter Two, on Patreon" },
+    //     { store: "print", label: "Print Edition", href: "https://...", ariaDetail: "Hue Shift Chapter Two, on Lulu" },
+    //     { store: "digital", label: "Digital Download", href: "https://...", ariaDetail: "Hue Shift Chapter Two, on Patreon" },
     //   ],
-    //   (Screen readers hear the button text followed by ariaDetail, e.g. "Printed Book – Hue Shift Chapter Two, on Lulu".
+    //   (Screen readers hear the button text followed by ariaDetail, e.g. "Print Edition – Hue Shift Chapter Two, on Lulu".
     //    The visible text comes first so voice-control users can say what they see.)
-    //   ],
     // },
   ];
 
@@ -75,7 +105,7 @@
   });
 
   // Standalone buy links anywhere on the site pull their URL from BOOKS:
-  //   <a data-book-link="ch1 print">Buy Print</a>   (book id + link `store`)
+  //   <a data-book-link="ch1 digital">Digital Download</a>   (book id + link `store`)
   document.querySelectorAll("a[data-book-link]").forEach((a) => {
     const [id, store] = a.dataset.bookLink.trim().split(/\s+/);
     const link = BOOKS.find((b) => b.id === id)?.links.find((l) => l.store === store);

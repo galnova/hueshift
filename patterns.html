@@ -526,8 +526,8 @@ Absolute top of .hs-panel</span>
           <span class="hs-promoBanner-sub">Own the full chapter and support the series.</span>
         </div>
         <div class="hs-promoBanner-actions">
-          <a class="hs-promoBanner-cta" href="#promo-banner">Printed Book</a>
-          <a class="hs-promoBanner-cta hs-promoBanner-cta--secondary" href="#promo-banner">Digital Book</a>
+          <a class="hs-promoBanner-cta" href="#promo-banner">Print Edition</a>
+          <a class="hs-promoBanner-cta hs-promoBanner-cta--secondary" href="#promo-banner">Digital Download</a>
         </div>
       </div>
     </div>
@@ -540,7 +540,7 @@ Absolute top of .hs-panel</span>
       <code>.hs-promoBanner-cta</code> - pill CTA · bg #ffcd29 → #fff on hover · fw800 · uppercase · ls .08em.<br>
       Hover/focus: border brightens to <code>rgba(255,205,41,.55)</code> and shadow deepens - no position shift.<br>
       <strong>Mobile (&lt;576px):</strong> stacks to a column and the CTA becomes full width.<br>
-      Pages add <code>&lt;div data-promo-banner&gt;&lt;/div&gt;</code> and load <code>_js/promo-banner.js</code>; books and links live in its <code>BOOKS</code> array. Used on <code>index.html</code>, <code>roll-call.html</code> and the chapter pages.
+      Pages add <code>&lt;div data-promo-banner&gt;&lt;/div&gt;</code> and load <code>_js/promo-banner.js</code>; books and links live in its <code>BOOKS</code> array. Used on <code>roll-call.html</code> and the chapter pages. <code>index.html</code> writes its cards in the HTML (so crawlers can read them) and links each button with <code>data-book-link="&lt;id&gt; print|digital"</code>.
     </div>
   </div>
 

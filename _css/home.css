@@ -335,3 +335,66 @@
   .hm-hero-img[data-slot="2"]{height:min(110vw,55svh)}
   .hm-hero-img[data-slot="4"]{height:min(96vw,48svh);margin-left:-15vw;z-index:3}
 }
+
+/* Book cards. The featured book (.hm-book--hero) spans the full width with its cover, a gold frame and
+   the only moving laser border; the others sit two across below it as quieter cards. */
+.hm-book--hero{
+  justify-content:flex-start;
+  gap:clamp(16px,3vw,32px);
+  padding:clamp(20px,3vw,32px);
+  border-color:rgba(255,205,41,.75);
+  box-shadow:0 0 0 1px rgba(255,205,41,.25),0 18px 60px rgba(255,205,41,.16),0 18px 45px rgba(0,0,0,.45);
+}
+.hm-book--hero::before{opacity:.9}
+.hm-book-cover{
+  position:relative;
+  z-index:1;
+  flex:none;
+  width:clamp(110px,15vw,200px);
+  height:auto;
+  border-radius:6px;
+  box-shadow:0 12px 30px rgba(0,0,0,.55);
+  transform:rotate(-2deg);
+}
+.hm-book-main{
+  position:relative;
+  z-index:1;
+  flex:1;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+}
+.hm-book--hero .hs-promoBanner-title{font-size:clamp(1.4rem,3vw,2.2rem);line-height:1.15}
+.hm-book--hero .hs-promoBanner-sub{font-size:.95rem}
+.hm-book--hero .hs-promoBanner-actions{justify-content:flex-start}
+
+/* the other books: still frame, outlined buttons only, so the featured card is the one that pops */
+.hm-books .hs-promoBanner:not(.hm-book--hero)::after{display:none}
+.hm-books .hs-promoBanner:not(.hm-book--hero)::before{animation:none;opacity:.3}
+.hm-books .hs-promoBanner:not(.hm-book--hero) .hs-promoBanner-cta{
+  background:transparent;
+  color:#f2f2f2;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);
+}
+.hm-books .hs-promoBanner:not(.hm-book--hero) a.hs-promoBanner-cta:hover,
+.hm-books .hs-promoBanner:not(.hm-book--hero) a.hs-promoBanner-cta:focus-visible{
+  background:rgba(255,255,255,.12);
+  color:#fff;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.7);
+}
+
+@media(min-width:768px){
+  .hm-books{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hm-book--hero{grid-column:1 / -1}
+  .hm-books .hs-promoBanner:not(.hm-book--hero){flex-direction:column;align-items:stretch;justify-content:flex-start}
+  .hm-books .hs-promoBanner:not(.hm-book--hero) .hs-promoBanner-actions{margin-top:auto;justify-content:flex-start;gap:10px}
+}
+@media(min-width:992px){
+  /* wide: title block and buttons side by side next to the cover */
+  .hm-book-main{flex-direction:row;align-items:center;justify-content:space-between;gap:24px}
+  .hm-book--hero .hs-promoBanner-actions{flex-wrap:nowrap}
+}
+@media(max-width:576px){
+  .hm-book-cover{display:none} /* phones: the cover pushes the buttons too far down; lazy-loaded, so it isn't downloaded either */
+}
