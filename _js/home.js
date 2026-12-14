@@ -206,5 +206,13 @@
     }))
   );
 
+  // Book cards: the faded character in each corner rises and slides in as the card scrolls past
+  gsap.utils.toArray(".hm-book-char").forEach((img) =>
+    gsap.fromTo(img, { xPercent: 10, yPercent: 14 }, {
+      xPercent: -4, yPercent: -6, ease: "none", immediateRender: false,
+      scrollTrigger: { trigger: img.parentElement, start: "top bottom", end: "bottom top", scrub: 0.6 },
+    })
+  );
+
   window.addEventListener("load", () => ScrollTrigger.refresh());
 })();

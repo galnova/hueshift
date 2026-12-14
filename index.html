@@ -61,7 +61,13 @@
           "@type": "Book",
           "name": "Hue Shift - Chapter One: Atrocities (digital)",
           "bookFormat": "https://schema.org/EBook",
-          "url": "https://www.patreon.com/greyvoth/posts/hue-shift-one-26-162609979?source=storefront"
+          "url": "https://www.patreon.com/greyvoth/posts/hue-shift-one-26-162609979?source=storefront",
+          "offers": {
+            "@type": "Offer",
+            "price": "10.00",
+            "priceCurrency": "USD",
+            "url": "https://www.patreon.com/greyvoth/posts/hue-shift-one-26-162609979?source=storefront"
+          }
         }
       ]
     },
@@ -82,7 +88,13 @@
           "@type": "Book",
           "name": "Hue Shift and Beyond: Standard Edition (digital)",
           "bookFormat": "https://schema.org/EBook",
-          "url": "https://www.patreon.com/greyvoth/posts/hue-shift-and-178240589"
+          "url": "https://www.patreon.com/greyvoth/posts/hue-shift-and-178240589",
+          "offers": {
+            "@type": "Offer",
+            "price": "10.00",
+            "priceCurrency": "USD",
+            "url": "https://www.patreon.com/greyvoth/posts/hue-shift-and-178240589"
+          }
         }
       ]
     },
@@ -103,13 +115,25 @@
           "@type": "Book",
           "name": "Hue Shift and Beyond: Ultimate Edition (print)",
           "bookFormat": "https://schema.org/Paperback",
-          "url": "https://www.lulu.com/shop/keith-jeter/hue-shift-and-beyond-ultimate-edition/paperback/product-q6mkkgm.html"
+          "url": "https://www.lulu.com/shop/keith-jeter/hue-shift-and-beyond-ultimate-edition/paperback/product-q6mkkgm.html",
+          "offers": {
+            "@type": "Offer",
+            "price": "40.00",
+            "priceCurrency": "USD",
+            "url": "https://www.lulu.com/shop/keith-jeter/hue-shift-and-beyond-ultimate-edition/paperback/product-q6mkkgm.html"
+          }
         },
         {
           "@type": "Book",
           "name": "Hue Shift and Beyond: Ultimate Edition (digital)",
           "bookFormat": "https://schema.org/EBook",
-          "url": "https://www.patreon.com/greyvoth/posts/hue-shift-and-178239481"
+          "url": "https://www.patreon.com/greyvoth/posts/hue-shift-and-178239481",
+          "offers": {
+            "@type": "Offer",
+            "price": "15.00",
+            "priceCurrency": "USD",
+            "url": "https://www.patreon.com/greyvoth/posts/hue-shift-and-178239481"
+          }
         }
       ]
     }
@@ -227,8 +251,11 @@
          names come from BOOKS through data-book-link ("book id" + "print" or "digital"). -->
     <div class="hm-books d-grid gap-3" data-reveal>
       <!-- The featured book: full width, cover art, gold frame. To feature a different book, move the
-           hm-book--hero class and the cover <img> to its card. Cover file: _img/_books/ultimate-cover.webp -->
-      <div class="hs-promoBanner hm-book--hero">
+           hm-book--hero class and the cover <img> to its card. Cover file: _img/_books/ultimate-cover.webp
+           Each card also has a faded character close-up (.hm-book-char, decorative) and a colour class
+           (hm-book--ahn / --cagney / --brb). Images: _img/_books/char-*.webp -->
+      <div class="hs-promoBanner hm-book--hero hm-book--ahn">
+        <img class="hm-book-char" src="_img/_books/char-ahn.webp" alt="" width="640" height="640" loading="lazy" decoding="async">
         <img class="hm-book-cover" src="_img/_books/ultimate-cover.webp" alt="Hue Shift and Beyond: Ultimate Edition cover" width="600" height="927" loading="lazy" decoding="async">
         <div class="hm-book-main">
           <div class="hs-promoBanner-body">
@@ -237,29 +264,31 @@
             <span class="hs-promoBanner-sub">The Character Art of Hue Shift + Hue Shift (Chapter One: Atrocities)</span>
           </div>
           <div class="hs-promoBanner-actions">
-            <a class="hs-promoBanner-cta" data-book-link="artbook-ultimate print" href="https://www.lulu.com/shop/keith-jeter/hue-shift-and-beyond-ultimate-edition/paperback/product-q6mkkgm.html" target="_blank" rel="noopener noreferrer">Print Edition</a>
-            <a class="hs-promoBanner-cta hs-promoBanner-cta--secondary" data-book-link="artbook-ultimate digital" href="https://www.patreon.com/greyvoth/posts/hue-shift-and-178239481" target="_blank" rel="noopener noreferrer">Digital Download</a>
+            <a class="hs-promoBanner-cta" data-book-link="artbook-ultimate print" href="https://www.lulu.com/shop/keith-jeter/hue-shift-and-beyond-ultimate-edition/paperback/product-q6mkkgm.html" target="_blank" rel="noopener noreferrer">Print Edition <span aria-hidden="true">·</span> <span data-book-price>$40</span></a>
+            <a class="hs-promoBanner-cta hs-promoBanner-cta--secondary" data-book-link="artbook-ultimate digital" href="https://www.patreon.com/greyvoth/posts/hue-shift-and-178239481" target="_blank" rel="noopener noreferrer">Digital Download <span aria-hidden="true">·</span> <span data-book-price>$15</span></a>
           </div>
         </div>
       </div>
-      <div class="hs-promoBanner">
+      <div class="hs-promoBanner hm-book--cagney">
+        <img class="hm-book-char" src="_img/_books/char-cagney.webp" alt="" width="640" height="640" loading="lazy" decoding="async">
         <div class="hs-promoBanner-body">
           <span class="hs-promoBanner-kicker">Art Book</span>
           <span class="hs-promoBanner-title">Hue Shift and Beyond: Standard Edition</span>
           <span class="hs-promoBanner-sub">The Character Art of Hue Shift - Hue Shift (Chapter One: Atrocities)</span>
         </div>
         <div class="hs-promoBanner-actions">
-          <a class="hs-promoBanner-cta" data-book-link="artbook digital" href="https://www.patreon.com/greyvoth/posts/hue-shift-and-178240589" target="_blank" rel="noopener noreferrer">Digital Download</a>
+          <a class="hs-promoBanner-cta" data-book-link="artbook digital" href="https://www.patreon.com/greyvoth/posts/hue-shift-and-178240589" target="_blank" rel="noopener noreferrer">Digital Download <span aria-hidden="true">·</span> <span data-book-price>$10</span></a>
         </div>
       </div>
-      <div class="hs-promoBanner">
+      <div class="hs-promoBanner hm-book--brb">
+        <img class="hm-book-char" src="_img/_books/char-brb.webp" alt="" width="640" height="635" loading="lazy" decoding="async">
         <div class="hs-promoBanner-body">
           <span class="hs-promoBanner-kicker">The 28 Page Comic</span>
           <span class="hs-promoBanner-title">Hue Shift - Chapter One: Atrocities</span>
           <span class="hs-promoBanner-sub">The full first chapter of the Hue Shift story</span>
         </div>
         <div class="hs-promoBanner-actions">
-          <a class="hs-promoBanner-cta" data-book-link="ch1 digital" href="https://www.patreon.com/greyvoth/posts/hue-shift-one-26-162609979?source=storefront" target="_blank" rel="noopener noreferrer">Digital Download</a>
+          <a class="hs-promoBanner-cta" data-book-link="ch1 digital" href="https://www.patreon.com/greyvoth/posts/hue-shift-one-26-162609979?source=storefront" target="_blank" rel="noopener noreferrer">Digital Download <span aria-hidden="true">·</span> <span data-book-price>$10</span></a>
         </div>
       </div>
     </div>
