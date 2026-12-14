@@ -377,12 +377,6 @@
   color:#f2f2f2;
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);
 }
-.hm-books .hs-promoBanner:not(.hm-book--hero) a.hs-promoBanner-cta:hover,
-.hm-books .hs-promoBanner:not(.hm-book--hero) a.hs-promoBanner-cta:focus-visible{
-  background:rgba(255,255,255,.12);
-  color:#fff;
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.7);
-}
 
 /* Character close-up faded into each card's bottom-right corner, with a wash of the character's colour.
    Decorative (alt=""). The card class sets the colour: hm-book--ahn / --cagney / --brb.
@@ -425,6 +419,17 @@
 .hm-books .hs-promoBanner-body{text-shadow:0 1px 10px rgba(10,8,35,.85)}
 .hm-books .hs-promoBanner-cta--secondary,
 .hm-books .hs-promoBanner:not(.hm-book--hero) .hs-promoBanner-cta{background:rgba(14,12,45,.6)}
+/* outlined buttons go darker (not lighter) on hover / focus / press, so the white text keeps its contrast over the art */
+.hm-books a.hs-promoBanner-cta--secondary:hover,
+.hm-books a.hs-promoBanner-cta--secondary:focus-visible,
+.hm-books a.hs-promoBanner-cta--secondary:active,
+.hm-books .hs-promoBanner:not(.hm-book--hero) a.hs-promoBanner-cta:hover,
+.hm-books .hs-promoBanner:not(.hm-book--hero) a.hs-promoBanner-cta:focus-visible,
+.hm-books .hs-promoBanner:not(.hm-book--hero) a.hs-promoBanner-cta:active{
+  background:rgba(6,5,22,.95);
+  color:#fff;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.8);
+}
 
 @media(min-width:768px){
   .hm-books{grid-template-columns:repeat(2,minmax(0,1fr))}
