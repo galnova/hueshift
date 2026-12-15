@@ -88,7 +88,9 @@
 }
 /* stop spinning while the hero is off screen (class set by home.js) */
 .hm-hero.is-offscreen .hm-rays,
-.hm-hero.is-still .hm-rays{animation-play-state:paused} /* is-still: visitor turned motion off on Roll Call (hs-motion) */
+.hs-still .hm-rays{animation-play-state:paused} /* hs-still (on <html>): visitor turned motion off on Roll Call (hs-motion) */
+.hs-still .hm-books .hs-promoBanner::before{animation:none}
+.hs-still .hm-books .hs-promoBanner::after{display:none}
 @media(prefers-reduced-motion:reduce){.hm-rays{animation:none}}
 
 /* Faded purple glow in the centre, behind the whole group (above the rays, below the heroes) */
@@ -192,8 +194,8 @@
 }
 /* primary: the one thing to do */
 .hm-btn--primary{
-  --bs-btn-bg:#ffcd29;
-  --bs-btn-border-color:#ffcd29;
+  --bs-btn-bg:var(--hs-rainbow-gold);
+  --bs-btn-border-color:var(--hs-rainbow-gold);
   --bs-btn-color:#1a0f3b;
   --bs-btn-hover-bg:#fff;
   --bs-btn-hover-border-color:#fff;
@@ -239,7 +241,7 @@
   backdrop-filter:blur(4px);
   transition:background-color .2s ease,color .2s ease;
 }
-.hm-link span{color:#ffcd29;transition:transform .2s ease}
+.hm-link span{color:var(--hs-rainbow-gold);transition:transform .2s ease}
 .hm-link:hover{background:rgba(255,255,255,.16);color:#fff}
 .hm-link:hover span{transform:translateX(3px)}
 .hm-link--ext:hover span{transform:translate(2px,-2px)}
@@ -365,6 +367,7 @@
   flex-direction:column;
   gap:18px;
 }
+h3.hs-promoBanner-title{line-height:inherit} /* titles are h3 on the homepage; undo Bootstrap's heading line-height */
 .hm-book--hero .hs-promoBanner-title{font-size:clamp(1.4rem,3vw,2.2rem);line-height:1.15}
 .hm-book--hero .hs-promoBanner-sub{font-size:.95rem}
 .hm-book--hero .hs-promoBanner-actions{justify-content:flex-start}
@@ -381,9 +384,18 @@
 /* Character close-up faded into each card's bottom-right corner, with a wash of the character's colour.
    Decorative (alt=""). The card class sets the colour: hm-book--ahn / --cagney / --brb.
    Uses the separate `rotate` / `scale` properties so home.js can drift it with `transform` on scroll. */
+
 .hm-book--ahn{--hm-char-glow:255,205,41}
 .hm-book--cagney{--hm-char-glow:40,215,235}
 .hm-book--brb{--hm-char-glow:225,45,150}
+/* every book card: 3px frame, 10px corners; white unless featured (the hero keeps its gold border-color).
+   :where() keeps the white at low specificity so the shared gold hover / focus border still wins. */
+.hm-books .hs-promoBanner{border-width:3px;border-radius:10px}
+.hm-books > :where(.hs-promoBanner:not(.hm-book--hero)){border-color:#fff}
+/* featured card: thicker rainbow ring and laser to match its 3px border (both are drawn just inside it) */
+.hm-book--hero::before,
+.hm-book--hero::after{padding:3px;border-radius:7px}
+.hm-book--hero::after{filter:drop-shadow(0 0 6px rgba(255,205,41,.95)) drop-shadow(0 0 14px rgba(255,205,41,.55))}
 .hm-books .hs-promoBanner{
   background:
     radial-gradient(circle at 100% 100%,rgba(var(--hm-char-glow,255,205,41),.28),transparent 55%),
