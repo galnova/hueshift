@@ -249,6 +249,7 @@
     <!-- Book cards are written here (not built by script) so search engines and AI crawlers can read them.
          Keep the titles in step with BOOKS in _js/promo-banner.js; the buy links and their screen-reader
          names come from BOOKS through data-book-link ("book id" + "print" or "digital"). -->
+    <h2 class="visually-hidden">Books</h2>
     <div class="hm-books d-grid gap-3" data-reveal>
       <!-- The featured book: full width, cover art, gold frame. To feature a different book, move the
            hm-book--hero class and the cover <img> to its card. Cover file: _img/_books/ultimate-cover.webp
@@ -260,7 +261,7 @@
         <div class="hm-book-main">
           <div class="hs-promoBanner-body">
             <span class="hs-promoBanner-kicker">Art Book + Comic</span>
-            <span class="hs-promoBanner-title">Hue Shift and Beyond: Ultimate Edition</span>
+            <h3 class="hs-promoBanner-title m-0">Hue Shift and Beyond: Ultimate Edition</h3>
             <span class="hs-promoBanner-sub">The Character Art of Hue Shift + Hue Shift (Chapter One: Atrocities)</span>
           </div>
           <div class="hs-promoBanner-actions">
@@ -273,7 +274,7 @@
         <img class="hm-book-char" src="_img/_books/char-cagney.webp" alt="" width="640" height="640" loading="lazy" decoding="async">
         <div class="hs-promoBanner-body">
           <span class="hs-promoBanner-kicker">Art Book</span>
-          <span class="hs-promoBanner-title">Hue Shift and Beyond: Standard Edition</span>
+          <h3 class="hs-promoBanner-title m-0">Hue Shift and Beyond: Standard Edition</h3>
           <span class="hs-promoBanner-sub">The Character Art of Hue Shift - Hue Shift (Chapter One: Atrocities)</span>
         </div>
         <div class="hs-promoBanner-actions">
@@ -284,7 +285,7 @@
         <img class="hm-book-char" src="_img/_books/char-brb.webp" alt="" width="640" height="635" loading="lazy" decoding="async">
         <div class="hs-promoBanner-body">
           <span class="hs-promoBanner-kicker">The 28 Page Comic</span>
-          <span class="hs-promoBanner-title">Hue Shift - Chapter One: Atrocities</span>
+          <h3 class="hs-promoBanner-title m-0">Hue Shift - Chapter One: Atrocities</h3>
           <span class="hs-promoBanner-sub">The full first chapter of the Hue Shift story</span>
         </div>
         <div class="hs-promoBanner-actions">
@@ -307,7 +308,7 @@
           This final mission may test the limits of their friendships and their fate.
         </div>
         <div class="d-flex flex-wrap gap-2 mt-3">
-          <a href="_dossiers/llew.html" class="btn btn-outline-light" data-feature="cta">Open dossier →</a>
+          <a href="_dossiers/llew.html" class="btn btn-outline-light" data-feature="cta" aria-label="Open dossier: Llewellyn">Open dossier <span aria-hidden="true">→</span></a>
           <a href="_chapters/c-1.html" class="btn btn-primary">Chapter One: Atrocities</a>
         </div>
       </div>

@@ -19,7 +19,6 @@
       name: "LLEWELLYN",
       text:
         "The leader of the Ne'er-do-wells and main pilot of Cidermayer. This final mission may test the limits of their friendships and their fate.",
-      cta: "Open dossier →",
     },
     {
       href: "_dossiers/sad.html",
@@ -27,7 +26,6 @@
       name: "SADIE",
       text:
         "The rookie of the Ne'er-do-wells and guidance coordinator of Cidermayer. This final mission may test the limits of their friendships and their fate.",
-      cta: "Open dossier →",
     },
     {
       href: "_dossiers/blac.html",
@@ -35,7 +33,6 @@
       name: "BLAC",
       text:
         'The brute of the Ne\'er-do-wells and "dirty tricks" programmer of Cidermayer. This final mission may test the limits of their friendships and their fate.',
-      cta: "Open dossier →",
     },
     {
       href: "_dossiers/star.html",
@@ -43,7 +40,6 @@
       name: "STARLOT",
       text:
         "The gunner of the Ne'er-do-wells and arsenal engineer of Cidermayer. This final mission may test the limits of their friendships and their fate.",
-      cta: "Open dossier →",
     },
     {
       href: "_dossiers/rufus.html",
@@ -51,7 +47,6 @@
       name: "RUFUS",
       text:
         "The blonde blade of the Ne'er-do-wells and blade smith of Cidermayer. This final mission may test the limits of their friendships and their fate.",
-      cta: "Open dossier →",
     },
   ];
 
@@ -108,7 +103,8 @@
   if (featuredText) featuredText.textContent = item.text;
   if (featuredCta) {
     featuredCta.href = item.href;
-    featuredCta.textContent = item.cta;
+    // visible text stays "Open dossier →" (arrow hidden from screen readers); the name says whose dossier
+    featuredCta.setAttribute("aria-label", "Open dossier: " + item.name[0] + item.name.slice(1).toLowerCase());
   }
 })();
 
@@ -127,10 +123,10 @@
   let pref = null;
   try { pref = localStorage.getItem("hs-motion"); } catch (e) {}
   const sysReduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (pref === "off") document.querySelector(".hm-hero")?.classList.add("is-still"); // CSS rays stop too
+  const hero = document.querySelector(".hm-hero");
+  if (pref === "off") document.documentElement.classList.add("hs-still"); // CSS loops stop too (rays, book-card laser)
   if (!(pref === "on" || (!sysReduce && pref !== "off"))) return;
 
-  const hero = document.querySelector(".hm-hero");
   if (hero) {
     const shutters = hero.querySelectorAll(".hm-shutters span");
     const lineup = gsap.utils.toArray(".hm-hero-img", hero);
@@ -186,10 +182,8 @@
       .fromTo(hero.querySelector(".hm-copy"), { yPercent: 0 }, { yPercent: 40, ease: "none", immediateRender: false }, 0)
       .to(hero.querySelector(".hm-glow"), { opacity: 0.8, scale: 1.4, ease: "none" }, 0)
       .fromTo(hero.querySelectorAll(".hm-rays"), { opacity: 1, scale: 1 }, { opacity: 0, scale: 1.25, ease: "none", immediateRender: false }, 0)
-  }
 
-  // Pause the spinning rays while the hero is out of view (saves battery / main-thread work)
-  if (hero) {
+    // Pause the spinning rays while the hero is out of view (saves battery / main-thread work)
     new IntersectionObserver(([e]) => hero.classList.toggle("is-offscreen", !e.isIntersecting)).observe(hero);
   }
 
